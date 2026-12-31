@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SunuShop - Administration</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="api.js" defer></script>
+    <script src="admin.js" defer></script>
+    <script src="product-preview.js" defer></script>
+    <script src="finance.js" defer></script>
+<link rel="stylesheet" href="/commercial-workspace.css">
+<link rel="stylesheet" href="/promotions.css">
+<link rel="stylesheet" href="/messaging-moderation.css">
+<!-- SUNUSHOP_MESSAGING_28G -->
+<link rel="stylesheet" href="/admin/statistics.css">
+<link rel="stylesheet" href="/sunushop-design.css">
+<link rel="stylesheet" href="/sunushop-commerce.css">
+<link rel="icon" type="image/svg+xml" href="/sunushop-favicon.svg">
+<link rel="stylesheet" href="/sunushop-products.css">
+<link rel="stylesheet" href="/admin/admin-design.css">
+<script src="/admin/admin-design.js" defer></script>
+<link rel="stylesheet" href="/sunushop-unified.css">
+<script src="/sunushop-unified.js" defer></script>
+<link rel="stylesheet" href="/sunushop-final-design.css">
+<script src="/sunushop-final-design.js" defer></script>
+<link rel="stylesheet" href="/sunushop-final/responsive.css">
+    <link rel="stylesheet" href="/sunushop-final/final-design.css">
+<link rel="stylesheet" href="/stripe-finance.css">
+</head>
+<body class="sunu-admin sunu-unified">
+
+<header>
+
+    <a class="brand" href="/client/">SunuShop</a>
+
+    <span>Centre d'administration</span>
+
+    <button id="logout" hidden>Déconnexion</button>
+
+</header>
+
+<div id="message" role="status" aria-live="polite"></div>
+
+<section id="authentication">
+
+<div class="sunu-admin-auth-intro">
+    <strong>Administration SunuShop</strong>
+    <p>
+        Espace réservé aux administrateurs
+        autorisés de la marketplace.
+    </p>
+</div>
+
+
+    <form id="login-form" class="panel">
+
+        <h1>Administration sécurisée</h1>
+
+        <p>Compte administratif individuel obligatoire.</p>
+
+        <label>Adresse e-mail
+            <input name="email" type="email"
+                autocomplete="username" required>
+        </label>
+
+        <label>Mot de passe
+            <input name="password" type="password"
+                autocomplete="current-password" required>
+        </label>
+
+        <button>Continuer</button>
+
+    </form>
+
+    <form id="mfa-form" class="panel" hidden>
+
+        <h2>Double authentification obligatoire</h2>
+
+        <label>Code Authenticator
+            <input name="code" inputmode="numeric"
+                pattern="[0-9]{6}"
+                autocomplete="one-time-code" required>
+        </label>
+
+        <button>Confirmer mon identité</button>
+
+    </form>
+
+</section>
+
+<div id="workspace" class="workspace" hidden>
+
+    <aside>
+
+        <h2>Administration</h2>
+
+        <p id="admin-identity"></p>
+
+        <button data-page="dashboard">Tableau de bord</button>
+        <button data-page="users">Utilisateurs</button>
+        <button data-page="sellers">Vendeurs</button>
+        <button data-page="products">Produits</button>
+        <button data-page="withdrawals">Retraits</button>
+        <button data-page="commission">Commissions</button>
+        <button data-page="finance">Finances</button>
+        <button data-page="admins">Administrateurs</button>
+        <button data-page="audit">Journal d'activité</button>
+
+        <a href="/client/">Voir la marketplace</a>
+
+    </aside>
+
+    <main>
+
+        <section id="dashboard" class="page">
+
+<div class="sunu-admin-heading">
+    <small>ADMINISTRATION SUNUSHOP</small>
+    <strong>Centre de pilotage</strong>
+    <p>Supervisez les activités commerciales et les statistiques de la marketplace.</p>
+</div>
+
+
+            <h1>Tableau de bord général</h1>
+
+            <div class="notice">
+                Environnement expérimental.
+                Aucun paiement réel.
+            </div>
+
+            <div id="dashboard-list" class="grid"></div>
+
+        </section>
+
+        <section id="users" class="page" hidden>
+
+<div class="sunu-admin-heading">
+    <small>ADMINISTRATION SUNUSHOP</small>
+    <strong>Gestion des utilisateurs</strong>
+    <p>Consultez les comptes et utilisez les actions administratives autorisées.</p>
+</div>
+
+
+            <h1>Gestion des utilisateurs</h1>
+
+            <input id="user-search" type="search"
+                placeholder="Rechercher un utilisateur..."
+                aria-label="Rechercher un utilisateur">
+
+            <div id="user-list"></div>
+
+        </section>
+
+        <section id="sellers" class="page" hidden>
+
+<div class="sunu-admin-heading">
+    <small>ADMINISTRATION SUNUSHOP</small>
+    <strong>Gestion des vendeurs</strong>
+    <p>Supervisez les inscriptions et les activités des vendeurs.</p>
+</div>
+
+
+            <h1>Gestion des vendeurs</h1>
+
+            <label>Filtrer par statut
+                <select id="seller-filter">
+                    <option value="">Tous</option>
+                    <option value="pending">En attente</option>
+                    <option value="approved">Approuvés</option>
+                    <option value="rejected">Refusés</option>
+                    <option value="suspended">Suspendus</option>
+                </select>
+            </label>
+
+            <div id="seller-list"></div>
+
+        </section>
+
+        <section id="products" class="page" hidden>
+
+<div class="sunu-admin-heading">
+    <small>ADMINISTRATION SUNUSHOP</small>
+    <strong>Modération du catalogue</strong>
+    <p>Contrôlez les produits soumis et les articles commercialisés.</p>
+</div>
+
+
+            <h1>Modération des produits</h1>
+
+            <label>Filtrer par statut
+                <select id="product-filter">
+                    <option value="">Tous</option>
+                    <option value="pending">En attente</option>
+                    <option value="approved">Approuvés</option>
+                    <option value="rejected">Refusés</option>
+                    <option value="archived">Archivés</option>
+                </select>
+            </label>
+
+            <div id="product-list"></div>
+
+        </section>
+
+        <section id="withdrawals" class="page" hidden>
+
+<div class="sunu-admin-heading">
+    <small>ADMINISTRATION SUNUSHOP</small>
+    <strong>Demandes de retrait</strong>
+    <p>Consultez et traitez les demandes de retrait selon vos permissions.</p>
+</div>
+
+
+            <h1>Demandes de retrait</h1>
+
+            <div class="notice">
+                Les retraits sont exclusivement simulés.
+            </div>
+
+            <div id="withdrawal-list"></div>
+
+        </section>
+
+        <section id="commission" class="page" hidden>
+
+<div class="sunu-admin-heading">
+    <small>ADMINISTRATION SUNUSHOP</small>
+    <strong>Gestion des commissions</strong>
+    <p>Consultez les paramètres de commission de la marketplace.</p>
+</div>
+
+
+            <h1>Configuration des commissions</h1>
+
+            <div id="commission-current" class="panel"></div>
+
+            <form id="commission-form" class="panel">
+
+                <h2>Modifier la commission</h2>
+
+                <label>Pourcentage de commission
+                    <input name="percentage" type="number"
+                        min="0" max="30" step="0.01" required>
+                </label>
+
+                <button>Enregistrer</button>
+
+            </form>
+
+        </section>
+
+        <section id="admins" class="page" hidden>
+
+<div class="sunu-admin-heading">
+    <small>ADMINISTRATION SUNUSHOP</small>
+    <strong>Administrateurs et permissions</strong>
+    <p>Gérez les accès administratifs selon les autorisations existantes.</p>
+</div>
+
+
+            <h1>Gestion des administrateurs</h1>
+
+            <form id="admin-form" class="panel">
+
+                <h2>Attribuer un rôle administratif</h2>
+
+                <label>Identifiant utilisateur
+                    <input name="userId" type="number"
+                        min="1" step="1" required>
+                </label>
+
+                <label>Rôle
+                    <select name="role">
+                        <option value="moderator">Modérateur</option>
+                        <option value="finance">Finance</option>
+                        <option value="support">Assistance</option>
+                    </select>
+                </label>
+
+                <p>
+                    Le compte doit être vérifié et disposer
+                    de la double authentification.
+                </p>
+
+                <button>Attribuer le rôle</button>
+
+            </form>
+
+            <div id="admin-list"></div>
+
+        </section>
+
+        <section id="audit" class="page" hidden>
+
+<div class="sunu-admin-heading">
+    <small>ADMINISTRATION SUNUSHOP</small>
+    <strong>Historique administratif</strong>
+    <p>Consultez les actions enregistrées dans le journal administratif.</p>
+</div>
+
+
+            <h1>Journal d'activité</h1>
+
+            <div id="audit-list"></div>
+
+        </section>
+
+            <section id="finance" class="page" hidden>
+
+<div class="sunu-admin-finance-notice">
+    <strong>Environnement financier de simulation</strong>
+    <p>
+        Les opérations financières sont
+        actuellement simulées.
+        Aucun paiement, remboursement ou transfert
+        d'argent réel n'est exécuté.
+    </p>
+</div>
+
+
+<div class="sunu-admin-heading">
+    <small>ADMINISTRATION SUNUSHOP</small>
+    <strong>Centre financier SunuShop</strong>
+    <p>Supervisez les transactions, les soldes, les livraisons et les protections financières.</p>
+</div>
+
+<div id="shipment-panel"></div>
+
+
+            <h1>Centre financier SunuShop</h1>
+
+            <p class="notice">
+                Toutes les transactions sont simulées.
+                Aucun transfert bancaire réel.
+            </p>
+
+            <div class="actions">
+                <button id="finance-refresh">Actualiser</button>
+                <button id="finance-export">Exporter CSV</button>
+            </div>
+
+            <h2>Résultats financiers</h2>
+
+            <div id="finance-summary-list" class="grid"></div>
+
+            <h2>Soldes des vendeurs</h2>
+
+            <div id="finance-balance-list"></div>
+
+            <h2>Historique des transactions</h2>
+
+            <div id="finance-transaction-list"></div>
+
+            <button id="finance-more" hidden>
+                Charger les transactions suivantes
+            </button>
+
+        </section>
+
+</main>
+
+</div>
+
+<footer>
+    SUNUSHOP MARKETPLACE — Administration expérimentale
+</footer>
+
+<script src="delivery.js" defer></script>
+<script src="/commercial-workspace.js" defer></script>
+<script src="commercial.js" defer></script>
+<footer class="mp-legal-footer"><a href="/legal/">Conditions et confidentialite</a></footer>
+<link rel="stylesheet" href="/claims-panel.css">
+<script src="/claims-panel.js" defer></script>
+<script src="claims-workspace.js" defer></script>
+<script src="/promotions-panel.js" defer></script>
+<script src="promotions.js" defer></script>
+<script src="messaging-moderation.js" defer></script>
+<script src="/admin/statistics.js" defer></script>
+<!-- SUNUSHOP_FINAL_C1 -->
+<script src="stripe-finance.js" defer></script>
+</body>
+</html>
+<!-- SUNUSHOP_CLAIMS_26F -->
+
+<!-- SUNUSHOP_PROMOTIONS_27E -->

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SUNUSHOP MARKETPLACE</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="api.js" defer></script>
+    <script src="catalog-promotions.js" defer></script>
+    <script src="client.js" defer></script>
+    <script src="product.js" defer></script>
+<link rel="stylesheet" href="/commercial-workspace.css">
+<link rel="stylesheet" href="/promotions.css">
+<link rel="stylesheet" href="/messaging.css">
+<script src="/messaging-panel.js" defer></script>
+<script src="messaging-workspace.js" defer></script>
+<!-- SUNUSHOP_MESSAGING_28F -->
+<link rel="stylesheet" href="/sunushop-design.css">
+<link rel="stylesheet" href="/sunushop-commerce.css">
+<link rel="icon" type="image/svg+xml" href="/sunushop-favicon.svg">
+<script src="commercial-design.js" defer></script>
+<link rel="stylesheet" href="/sunushop-products.css">
+<script src="product-design.js" defer></script>
+<link rel="stylesheet" href="/client/checkout-design.css">
+<script src="/client/checkout-design.js" defer></script>
+<link rel="stylesheet" href="/client/account-design.css">
+<script src="/client/account-design.js" defer></script>
+<link rel="stylesheet" href="/sunushop-unified.css">
+<script src="/sunushop-unified.js" defer></script>
+<link rel="stylesheet" href="/sunushop-final-design.css">
+<script src="/sunushop-final-design.js" defer></script>
+<link rel="stylesheet" href="/sunushop-final/responsive.css">
+    <link rel="stylesheet" href="/sunushop-final/final-design.css">
+<link rel="stylesheet" href="/stripe-finance.css">
+</head>
+<body class="sunu-client sunu-unified">
+
+<header class="header">
+
+    <a class="brand" href="/client/">
+        Sunu<span>Shop</span>
+    </a>
+
+    <form id="search-form" class="search">
+        <input id="search" type="search"
+            aria-label="Rechercher un produit"
+            placeholder="Rechercher un produit...">
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <nav class="navigation">
+        <button data-page="home">Accueil</button>
+        <button data-page="favorites">Favoris</button>
+        <button data-page="cart">Panier</button>
+        <button data-page="account">Compte</button>
+<button data-page="messaging" id="messaging-nav">Messages</button>
+    </nav>
+
+</header>
+
+<main>
+
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <section id="home" class="page">
+
+        <div class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">SUNUSHOP MARKETPLACE</p>
+                <h1>Tout un monde de choix, à portée de main.</h1>
+                <p>Explorez les boutiques et trouvez les produits qui vous correspondent.</p>
+                <button data-page="catalog">Découvrir les produits</button>
+            </div>
+        </div>
+
+        
+<div class="sunu-benefits"
+     aria-label="Les services SunuShop">
+
+    <article class="sunu-benefit">
+        <strong>Plusieurs boutiques</strong>
+        <small>Découvrez nos vendeurs.</small>
+    </article>
+
+    <article class="sunu-benefit">
+        <strong>Livraison et retrait</strong>
+        <small>Selon les options de chaque boutique.</small>
+    </article>
+
+    <article class="sunu-benefit">
+        <strong>Offres et promotions</strong>
+        <small>Retrouvez les offres disponibles.</small>
+    </article>
+
+    <article class="sunu-benefit">
+        <strong>Contact vendeur</strong>
+        <small>Échangez grâce à la messagerie.</small>
+    </article>
+
+</div>
+
+<h2>Nos catégories</h2>
+
+        <div class="categories">
+            <button data-category="">Tous</button>
+            <button data-category="Mode">Mode</button>
+            <button data-category="Electronique">Électronique</button>
+            <button data-category="Beaute">Beauté</button>
+            <button data-category="Maison">Maison</button>
+            <button data-category="Sport">Sport</button>
+            <button data-category="Accessoires">Accessoires</button>
+        </div>
+
+        <div id="current-promotions" hidden>
+
+            <h2>Promotions du moment</h2>
+
+            <p>Découvrez les offres disponibles.
+            Les conditions sont v?rifi?es dans le panier.</p>
+
+            <div id="promotion-products"
+                 class="products"></div>
+
+        </div>
+
+        <h2>Découvrez nos produits</h2>
+
+        <div id="home-products" class="products"></div>
+
+    </section>
+
+    <section id="catalog" class="page" hidden>
+        <h1>Catalogue</h1>
+        <div id="catalog-products" class="products"></div>
+    </section>
+
+    <section id="favorites" class="page" hidden>
+
+<div class="sunu-account-heading">
+    <small>ESPACE CLIENT SUNUSHOP</small>
+    <strong>Mes produits favoris</strong>
+    <p>Retrouvez les produits que vous avez enregistrés pour vos prochains achats.</p>
+</div>
+
+        <h1>Mes favoris</h1>
+        <div id="favorite-products" class="products"></div>
+    </section>
+
+    <section id="cart" class="page" hidden>
+
+<div class="sunu-checkout-heading">
+    <small>SUNUSHOP MARKETPLACE</small>
+    <strong>Votre panier</strong>
+    <p>
+        Retrouvez vos articles et choisissez
+        vos options de livraison ou de retrait.
+    </p>
+</div>
+
+<div class="sunu-checkout-steps"
+     aria-label="Parcours de commande">
+
+    <div class="sunu-checkout-step">
+        <span>1</span>
+        <strong>Vos articles</strong>
+    </div>
+
+    <div class="sunu-checkout-step">
+        <span>2</span>
+        <strong>Livraison ou retrait</strong>
+    </div>
+
+    <div class="sunu-checkout-step">
+        <span>3</span>
+        <strong>Validation</strong>
+    </div>
+
+</div>
+
+<div class="sunu-cart-summary">
+    <strong>Récapitulatif du panier</strong>
+    <span id="sunu-cart-count"
+          aria-live="polite"></span>
+</div>
+
+<div id="delivery-panel"></div>
+
+        <h1>Mon panier</h1>
+        <div id="cart-items"></div>
+        <div id="cart-totals"></div>
+        <button id="checkout">Commander — simulation</button>
+
+<div class="sunu-checkout-notice">
+
+    <strong>Environnement de simulation</strong>
+
+    <p>
+        Les commandes sont actuellement simulées.
+        Aucun paiement réel ne sera effectué.
+        Les montants définitifs sont confirmés
+        par le récapitulatif de commande.
+    </p>
+
+    <a href="/legal/">
+        Consulter les conditions
+    </a>
+
+</div>
+
+    </section>
+
+    <section id="messaging" class="page" hidden>
+
+<div class="sunu-account-heading">
+    <small>ESPACE CLIENT SUNUSHOP</small>
+    <strong>Ma messagerie</strong>
+    <p>Communiquez avec les vendeurs depuis votre espace personnel.</p>
+</div>
+<div id="messaging-panel"></div></section>
+<section id="orders" class="page" hidden>
+
+<div class="sunu-checkout-heading">
+    <small>ESPACE CLIENT SUNUSHOP</small>
+    <strong>Mes commandes</strong>
+    <p>
+        Consultez vos achats, suivez vos livraisons
+        et retrouvez les informations de retrait.
+    </p>
+</div>
+
+<div id="shipment-panel"></div>
+
+        <h1>Mes commandes</h1>
+        <div id="order-items"></div>
+    </section>
+
+    <section id="notifications" class="page" hidden>
+
+<div class="sunu-account-heading">
+    <small>ESPACE CLIENT SUNUSHOP</small>
+    <strong>Centre de notifications</strong>
+    <p>Retrouvez les informations concernant vos commandes et votre compte.</p>
+</div>
+
+        <h1>Mes notifications</h1>
+        <div id="notification-items"></div>
+    </section>
+
+    <section id="account" class="page" hidden>
+
+<div class="sunu-account-heading">
+    <small>ESPACE CLIENT SUNUSHOP</small>
+    <strong>Mon espace SunuShop</strong>
+    <p>Retrouvez vos informations personnelles, vos achats et les services de votre compte.</p>
+</div>
+
+<div id="sunu-account-shortcuts"
+     class="sunu-account-shortcuts"
+     aria-label="Raccourcis du compte"
+     hidden></div>
+
+
+        <h1>Mon compte</h1>
+
+        <div id="guest-account">
+
+<div class="sunu-account-help">
+    <strong>Informations et assistance</strong>
+    <p>
+        Retrouvez les conditions d'utilisation
+        et les informations relatives à la
+        confidentialité de SunuShop.
+    </p>
+    <a href="/legal/">
+        Consulter les informations juridiques
+    </a>
+</div>
+
+
+            <div class="form-grid">
+
+                <form id="login-form" class="panel">
+                    <h2>Connexion</h2>
+                    <label>Adresse e-mail
+                        <input name="email" type="email"
+                            autocomplete="username" required>
+                    </label>
+                    <label>Mot de passe
+                        <input name="password" type="password"
+                            autocomplete="current-password" required>
+                    </label>
+                    <button>Se connecter</button>
+                </form>
+
+                <form id="register-form" class="panel">
+                    <h2>Créer un compte</h2>
+                    <label>Prénom
+                        <input name="firstName" required maxlength="80">
+                    </label>
+                    <label>Nom
+                        <input name="lastName" required maxlength="80">
+                    </label>
+                    <label>E-mail
+                        <input name="email" type="email" required>
+                    </label>
+                    <label>Mot de passe
+                        <input name="password" type="password"
+                            minlength="12" autocomplete="new-password" required>
+                    </label>
+                    <label>Confirmation
+                        <input name="confirmPassword" type="password"
+                            minlength="12" autocomplete="new-password" required>
+                    </label>
+                    <button>Créer mon compte</button>
+                </form>
+
+                <form id="verify-form" class="panel">
+                    <h2>Vérifier mon e-mail</h2>
+                    <label>Jeton de vérification
+                        <input name="token" required>
+                    </label>
+                    <button>Vérifier</button>
+                </form>
+
+                <form id="resend-form" class="panel">
+                    <h2>Renvoyer la vérification</h2>
+                    <label>E-mail
+                        <input name="email" type="email" required>
+                    </label>
+                    <button>Renvoyer</button>
+                </form>
+
+                <form id="forgot-form" class="panel">
+                    <h2>Mot de passe oublié</h2>
+                    <label>E-mail
+                        <input name="email" type="email" required>
+                    </label>
+                    <button>Réinitialiser</button>
+                </form>
+
+                <form id="reset-form" class="panel">
+                    <h2>Nouveau mot de passe</h2>
+                    <label>Jeton temporaire
+                        <input name="token" required>
+                    </label>
+                    <label>Nouveau mot de passe
+                        <input name="password" type="password"
+                            minlength="12" required>
+                    </label>
+                    <label>Confirmation
+                        <input name="confirmPassword" type="password"
+                            minlength="12" required>
+                    </label>
+                    <button>Enregistrer</button>
+                </form>
+
+            </div>
+
+            <form id="mfa-login-form" class="panel" hidden>
+                <h2>Double authentification</h2>
+                <label>Méthode
+                    <select name="method">
+                        <option value="totp">Application Authenticator</option>
+                        <option value="recovery">Code de récupération</option>
+                    </select>
+                </label>
+                <label>Code de sécurité
+                    <input name="code" autocomplete="one-time-code" required>
+                </label>
+                <button>Confirmer la connexion</button>
+            </form>
+
+        </div>
+
+        <div id="connected-account" hidden>
+
+            <div class="panel">
+                <h2 id="profile-name"></h2>
+                <p id="profile-email"></p>
+
+                <div class="actions">
+                    <button data-page="orders">Mes commandes</button>
+                    <button data-page="notifications">Notifications</button>
+                    <button data-page="security">Sécurité</button>
+                    <button data-page="seller">Devenir vendeur</button>
+                    <a class="seller-link" href="/seller/">
+                        Accéder à mon espace vendeur
+                    </a>
+                    <button id="logout">Déconnexion</button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="security" class="page" hidden>
+
+<div class="sunu-account-heading">
+    <small>ESPACE CLIENT SUNUSHOP</small>
+    <strong>Sécurité de mon compte</strong>
+    <p>Gérez les options de protection disponibles pour votre compte.</p>
+</div>
+
+
+        <h1>Sécurité de mon compte</h1>
+
+        <div id="mfa-status" class="panel"></div>
+
+        <form id="mfa-setup-form" class="panel">
+            <h2>Activer la double authentification</h2>
+            <label>Mot de passe actuel
+                <input name="password" type="password" required>
+            </label>
+            <button>Configurer</button>
+        </form>
+
+        <div id="mfa-enrollment" class="panel" hidden>
+            <img id="mfa-qr" alt="QR Code Authenticator">
+            <p>Scannez ce code avec votre application Authenticator.</p>
+
+            <form id="mfa-confirm-form">
+                <label>Code à six chiffres
+                    <input name="code" inputmode="numeric"
+                        pattern="[0-9]{6}" required>
+                </label>
+                <button>Activer</button>
+            </form>
+        </div>
+
+        <div id="recovery-codes" class="panel" hidden></div>
+
+        <form id="change-password-form" class="panel">
+            <h2>Modifier mon mot de passe</h2>
+            <label>Mot de passe actuel
+                <input name="currentPassword" type="password" required>
+            </label>
+            <label>Nouveau mot de passe
+                <input name="password" type="password"
+                    minlength="12" required>
+            </label>
+            <label>Confirmation
+                <input name="confirmPassword" type="password"
+                    minlength="12" required>
+            </label>
+            <button>Modifier</button>
+        </form>
+
+        <h2>Appareils connectés</h2>
+        <div id="sessions"></div>
+        <button id="revoke-all">Déconnecter tous les appareils</button>
+
+        <h2>Historique de sécurité</h2>
+        <div id="login-history"></div>
+
+    </section>
+
+    <section id="seller" class="page" hidden>
+
+        <h1>Devenir vendeur sur SunuShop</h1>
+
+        <form id="seller-form" class="panel">
+            <label>Nom commercial
+                <input name="businessName" required>
+            </label>
+            <label>Pays
+                <select name="country">
+                    <option value="SN">Sénégal</option>
+                    <option value="FR">France</option>
+                </select>
+            </label>
+            <button>Envoyer ma demande</button>
+        </form>
+
+    </section>
+
+    <section id="product-detail" class="page" hidden>
+
+        <button data-page="catalog">Retour au catalogue</button>
+
+        <div class="product-detail-grid">
+
+            <div class="panel">
+
+                <div id="detail-image-container"></div>
+
+                <div id="detail-gallery" class="detail-gallery"></div>
+
+            </div>
+
+            <div class="panel">
+
+                <span class="sunu-product-label">SUNUSHOP MARKETPLACE</span>
+<h1 id="detail-name"></h1>
+
+                <p id="detail-shop"></p>
+
+                <p id="detail-price" class="price"></p>
+
+                <p id="detail-stock"></p>
+
+                <h2 class="sunu-description-title">Description du produit</h2>
+<p id="detail-description"></p>
+
+                <label>Quantité
+                    <input id="detail-quantity"
+                        type="number" min="1" max="100" value="1">
+                </label>
+
+                <div class="actions">
+                    <button id="detail-add-cart">
+                        Ajouter au panier
+                    </button>
+
+                    <button id="detail-add-favorite">
+                        Ajouter aux favoris
+                    </button>
+                </div>
+
+<div class="sunu-product-information">
+
+    <div>
+        <strong>Livraison et retrait</strong>
+        <small>
+            Les options et les tarifs disponibles
+            sont indiqués lors de la commande.
+        </small>
+    </div>
+
+    <div>
+        <strong>Contact avec le vendeur</strong>
+        <small>
+            Utilisez la messagerie SunuShop pour
+            poser vos questions sur ce produit.
+        </small>
+    </div>
+
+    <div>
+        <strong>Informations et conditions</strong>
+        <small>
+            Consultez les conditions de la marketplace
+            avant votre commande.
+            <a href="/legal/">Informations juridiques</a>
+        </small>
+    </div>
+
+</div>
+
+
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Avis des acheteurs</h2>
+
+            <div id="detail-rating"></div>
+
+            <div id="detail-reviews"></div>
+
+        </div>
+
+        <form id="detail-review-form" class="panel">
+
+            <h2>Donner mon avis</h2>
+
+            <p>Réservé aux acheteurs ayant reçu ce produit.</p>
+
+            <label>Votre note
+                <select name="rating">
+                    <option value="5">5 étoiles</option>
+                    <option value="4">4 étoiles</option>
+                    <option value="3">3 étoiles</option>
+                    <option value="2">2 étoiles</option>
+                    <option value="1">1 étoile</option>
+                </select>
+            </label>
+
+            <label>Votre commentaire
+                <textarea name="comment"
+                    maxlength="1000" rows="5"></textarea>
+            </label>
+
+            <button>Publier mon avis</button>
+
+        </form>
+
+    </section>
+
+    <dialog id="product-image-dialog">
+
+        <button id="close-image-dialog">Fermer</button>
+
+        <img id="zoomed-product-image"
+            alt="Photo du produit agrandie">
+
+    </dialog>
+
+</main>
+
+<footer>
+    <strong>SUNUSHOP MARKETPLACE</strong>
+    <p>Version expérimentale — paiements simulés.</p>
+</footer>
+
+<script src="delivery.js" defer></script>
+<script src="/commercial-workspace.js" defer></script>
+<script src="commercial.js" defer></script>
+<footer class="mp-legal-footer"><a href="/legal/">Conditions et confidentialite</a></footer>
+<link rel="stylesheet" href="/claims-panel.css">
+<script src="/claims-panel.js" defer></script>
+<script src="claims-workspace.js" defer></script>
+
+<footer class="sunu-commercial-footer">
+
+    <div class="sunu-commercial-footer-inner">
+
+        <section>
+            <h2>SunuShop</h2>
+            <p>
+                Une marketplace pour découvrir
+                les produits de plusieurs boutiques.
+            </p>
+        </section>
+
+        <section>
+            <h3>Acheter</h3>
+            <a href="/client/">Accueil et catalogue</a>
+            <a href="/client/">Espace client</a>
+        </section>
+
+        <section>
+            <h3>Vendre</h3>
+            <a href="/seller/">Espace vendeur</a>
+            <p>
+                Gérez vos boutiques,
+                produits et commandes.
+            </p>
+        </section>
+
+        <section>
+            <h3>Informations</h3>
+            <a href="/legal/">
+                Informations juridiques
+            </a>
+            <p>
+                Livraison et retrait selon
+                les options des boutiques.
+            </p>
+        </section>
+
+    </div>
+
+    <div class="sunu-footer-notice">
+        SunuShop Marketplace -
+        Version expérimentale.
+        Paiements simulés.
+    </div>
+
+</footer>
+
+<!-- SUNUSHOP_FINAL_C1 -->
+<script src="stripe-finance.js" defer></script>
+</body>
+</html>
+<!-- SUNUSHOP_CLAIMS_26F -->
+
+<!-- SUNUSHOP_PROMOTIONS_27E -->
+
+<!-- SUNUSHOP_PROMOTIONS_27F2 -->

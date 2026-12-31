@@ -1,0 +1,80 @@
+
+/* SunuShop - couche responsive finale */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-width: 0;
+    max-width: 100%;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+}
+
+main,
+section,
+article,
+aside,
+form,
+fieldset {
+    min-width: 0;
+}
+
+fieldset {
+    max-width: 100%;
+}
+
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.sunushop-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    main,
+    section,
+    article {
+        overflow-wrap: anywhere;
+    }
+
+    button,
+    input[type="submit"] {
+        min-height: 40px;
+    }
+
+    dialog {
+        max-width: calc(100vw - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+    }
+}

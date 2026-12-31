@@ -1,0 +1,572 @@
+
+/* SUNUSHOP_DESIGN_30B2 */
+
+:root {
+    --sunu-navy:#0f172a;
+    --sunu-navy-light:#1e293b;
+    --sunu-orange:#f97316;
+    --sunu-action:#c2410c;
+    --sunu-green:#15803d;
+    --sunu-bg:#f8fafc;
+    --sunu-white:#ffffff;
+    --sunu-text:#1e293b;
+    --sunu-muted:#64748b;
+    --sunu-border:#e2e8f0;
+    --sunu-radius:16px;
+    --sunu-shadow:0 6px 24px rgba(15,23,42,.06);
+}
+
+* {
+    box-sizing:border-box;
+}
+
+[hidden] {
+    display:none !important;
+}
+
+body.sunu-client,
+body.sunu-seller,
+body.sunu-admin,
+body.sunu-legal {
+    margin:0;
+    background:var(--sunu-bg);
+    color:var(--sunu-text);
+    font-family:system-ui,-apple-system,
+        "Segoe UI",Arial,sans-serif;
+    line-height:1.55;
+}
+
+h1,h2,h3 {
+    letter-spacing:-.025em;
+    overflow-wrap:anywhere;
+}
+
+h1 {
+    font-size:clamp(25px,3vw,38px);
+}
+
+h2 {
+    font-size:clamp(20px,2.4vw,27px);
+}
+
+button,input,select,textarea {
+    font-family:inherit;
+}
+
+button {
+    border-radius:10px;
+    transition:background-color .18s ease,
+        box-shadow .18s ease;
+}
+
+button:not(:disabled):hover {
+    box-shadow:0 4px 12px rgba(15,23,42,.12);
+}
+
+button:disabled {
+    cursor:not-allowed;
+}
+
+:focus-visible {
+    outline:3px solid #ea580c;
+    outline-offset:3px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,textarea {
+    border-radius:10px;
+    max-width:100%;
+}
+
+img {
+    max-width:100%;
+}
+
+body .brand {
+    color:var(--sunu-navy);
+    font-size:30px;
+    font-weight:850;
+    letter-spacing:-1.6px;
+    text-decoration:none;
+    white-space:nowrap;
+}
+
+body .brand span {
+    color:var(--sunu-action);
+}
+
+.card,.panel {
+    background:white;
+    border:1px solid var(--sunu-border);
+    border-radius:var(--sunu-radius);
+    box-shadow:var(--sunu-shadow);
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
+body > footer {
+    background:var(--sunu-navy);
+    color:white;
+}
+
+body > footer a {
+    color:#e2e8f0;
+}
+
+/* CLIENT HEADER */
+
+.sunu-client .header {
+    background:white;
+    border-bottom:1px solid var(--sunu-border);
+    padding:18px 4%;
+    gap:20px;
+    flex-wrap:wrap;
+    box-shadow:0 3px 18px rgba(15,23,42,.04);
+}
+
+.sunu-client main {
+    width:100%;
+    max-width:1500px;
+    margin:auto;
+    min-width:0;
+}
+
+.sunu-client .search {
+    min-width:0;
+    background:#f1f5f9;
+    border:1px solid var(--sunu-border);
+    border-radius:12px;
+    padding:5px;
+}
+
+.sunu-client .search input {
+    min-width:0;
+    border:0;
+    background:transparent;
+}
+
+.sunu-client .search button {
+    background:var(--sunu-navy);
+    color:white;
+}
+
+.sunu-client .navigation {
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+.sunu-client .navigation button {
+    background:#f1f5f9;
+    color:var(--sunu-navy);
+    font-size:14px;
+}
+
+.sunu-client .navigation button:hover {
+    background:#e2e8f0;
+}
+
+/* HERO */
+
+.sunu-client .hero {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    min-height:340px;
+    display:flex;
+    align-items:center;
+    padding:clamp(25px,5vw,70px);
+    border-radius:24px;
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(249,115,22,.30),
+            transparent 40%
+        ),
+        linear-gradient(
+            125deg,#0f172a,#1e293b,#334155
+        );
+    color:white;
+    box-shadow:0 16px 35px rgba(15,23,42,.13);
+}
+
+.sunu-client .hero::after {
+    content:"";
+    position:absolute;
+    width:320px;
+    height:320px;
+    border:45px solid rgba(255,255,255,.06);
+    border-radius:50%;
+    right:-90px;
+    bottom:-140px;
+    z-index:-1;
+    pointer-events:none;
+}
+
+.sunu-client .hero-content {
+    max-width:690px;
+    min-width:0;
+    position:relative;
+}
+
+.sunu-client .hero h1 {
+    color:white;
+    font-size:clamp(32px,5vw,62px);
+    line-height:1.1;
+    margin:15px 0;
+    font-weight:850;
+}
+
+.sunu-client .hero p {
+    color:#e2e8f0;
+    max-width:580px;
+}
+
+.sunu-client .hero .eyebrow {
+    color:#fed7aa;
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:750;
+}
+
+.sunu-client .hero button,
+.sunu-client #checkout,
+.sunu-client #detail-add-cart {
+    background:var(--sunu-action);
+    color:white;
+    font-weight:750;
+    padding:14px 22px;
+}
+
+.sunu-client .hero button:hover,
+.sunu-client #checkout:hover,
+.sunu-client #detail-add-cart:hover {
+    background:#9a3412;
+}
+
+/* SERVICES */
+
+.sunu-benefits {
+    display:grid;
+    grid-template-columns:repeat(
+        auto-fit,minmax(min(190px,100%),1fr)
+    );
+    gap:12px;
+    margin:22px 0 32px;
+}
+
+.sunu-benefit {
+    background:white;
+    border:1px solid var(--sunu-border);
+    border-radius:14px;
+    padding:18px;
+    min-width:0;
+}
+
+.sunu-benefit strong {
+    display:block;
+    color:var(--sunu-navy);
+    font-size:15px;
+}
+
+.sunu-benefit small {
+    display:block;
+    color:var(--sunu-muted);
+    margin-top:5px;
+}
+
+/* CATEGORIES */
+
+.sunu-client .categories {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:18px 0 32px;
+}
+
+.sunu-client .categories button {
+    background:white;
+    color:var(--sunu-navy);
+    border:1px solid var(--sunu-border);
+    border-radius:999px;
+    padding:12px 20px;
+    font-weight:650;
+}
+
+.sunu-client .categories button:hover {
+    background:#fff7ed;
+    border-color:#fb923c;
+    color:#9a3412;
+}
+
+/* PRODUCTS */
+
+.sunu-client .products {
+    display:grid;
+    grid-template-columns:repeat(
+        auto-fill,minmax(min(215px,100%),1fr)
+    );
+    gap:18px;
+    min-width:0;
+}
+
+.sunu-client .products > * {
+    min-width:0;
+    max-width:100%;
+    overflow-wrap:anywhere;
+}
+
+.sunu-client .products .card {
+    padding:14px;
+    margin:0;
+    transition:box-shadow .2s ease,
+        border-color .2s ease;
+}
+
+.sunu-client .products .card:hover {
+    border-color:#fdba74;
+    box-shadow:0 10px 28px rgba(15,23,42,.10);
+}
+
+.sunu-client .product-image {
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    background:#f8fafc;
+    border-radius:12px;
+}
+
+.sunu-client .price {
+    color:var(--sunu-action);
+    font-size:clamp(17px,2vw,24px);
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
+
+.sunu-client #current-promotions {
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    border-radius:20px;
+    padding:clamp(14px,3vw,28px);
+    margin:28px 0;
+    min-width:0;
+}
+
+.sunu-client #current-promotions h2 {
+    color:#9a3412;
+}
+
+/* PRODUCT DETAILS */
+
+.sunu-client .product-detail-grid {
+    min-width:0;
+    gap:24px;
+}
+
+.sunu-client .product-detail-grid > * {
+    min-width:0;
+}
+
+.sunu-client .detail-main-image {
+    border:1px solid var(--sunu-border);
+    background:white;
+    border-radius:18px;
+}
+
+.sunu-client .detail-gallery button {
+    border-radius:10px;
+}
+
+/* CART AND ACCOUNT */
+
+.sunu-client #cart-totals {
+    margin:20px 0;
+    padding:20px;
+    background:white;
+    border:1px solid var(--sunu-border);
+    border-radius:14px;
+}
+
+.sunu-client .form-grid {
+    min-width:0;
+}
+
+.sunu-client .form-grid > * {
+    min-width:0;
+}
+
+/* PROFESSIONAL WORKSPACES */
+
+.sunu-seller header,
+.sunu-admin header {
+    background:white;
+    color:var(--sunu-navy);
+    border-bottom:1px solid var(--sunu-border);
+}
+
+.sunu-seller .workspace,
+.sunu-admin .workspace {
+    min-height:85vh;
+}
+
+.sunu-seller .workspace > aside,
+.sunu-admin .workspace > aside {
+    background:var(--sunu-navy);
+    color:white;
+    min-width:0;
+}
+
+.sunu-seller .workspace > aside h2,
+.sunu-admin .workspace > aside h2 {
+    color:white;
+}
+
+.sunu-seller .workspace > aside button,
+.sunu-admin .workspace > aside button {
+    background:#1e293b;
+    color:#e2e8f0;
+    border:1px solid #334155;
+    border-radius:10px;
+    padding:13px 15px;
+}
+
+.sunu-seller .workspace > aside button:hover,
+.sunu-admin .workspace > aside button:hover {
+    background:#334155;
+    border-color:#64748b;
+}
+
+.sunu-seller .workspace > main,
+.sunu-admin .workspace > main {
+    min-width:0;
+}
+
+.sunu-seller .metric,
+.sunu-admin .metric {
+    color:var(--sunu-navy);
+    font-weight:800;
+}
+
+.sunu-seller .grid,
+.sunu-admin .grid {
+    grid-template-columns:repeat(
+        auto-fit,minmax(min(210px,100%),1fr)
+    );
+}
+
+.sunu-seller #authentication .panel,
+.sunu-admin #authentication .panel {
+    padding:clamp(18px,4vw,35px);
+}
+
+.sunu-admin button.danger,
+.sunu-seller button.danger {
+    background:#b91c1c;
+    color:white;
+}
+
+/* LEGAL */
+
+.sunu-legal header {
+    background:var(--sunu-navy);
+    color:white;
+}
+
+.sunu-legal header a {
+    color:white;
+}
+
+.sunu-legal button {
+    background:var(--sunu-navy);
+    color:white;
+}
+
+.sunu-legal article {
+    border:1px solid var(--sunu-border);
+    border-radius:18px;
+    box-shadow:var(--sunu-shadow);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px){
+
+    .sunu-client .header {
+        padding:14px 4%;
+        gap:12px;
+    }
+
+    .sunu-client .search {
+        flex-basis:100%;
+    }
+
+    .sunu-client .navigation {
+        width:100%;
+    }
+
+    .sunu-client .navigation button {
+        flex:1 1 auto;
+        padding:10px;
+    }
+
+    .sunu-client .hero {
+        min-height:280px;
+        border-radius:18px;
+    }
+
+    .sunu-client .products {
+        grid-template-columns:repeat(
+            2,minmax(0,1fr)
+        );
+        gap:10px;
+    }
+
+    .sunu-client .products .card {
+        padding:10px;
+    }
+
+    .sunu-client .product-image {
+        height:150px;
+    }
+
+    .sunu-client .categories button {
+        padding:10px 14px;
+    }
+
+    .sunu-client .product-detail-grid {
+        grid-template-columns:minmax(0,1fr);
+    }
+
+    .sunu-admin .workspace,
+    .sunu-seller .workspace {
+        grid-template-columns:minmax(0,1fr);
+    }
+
+    .sunu-admin .workspace > aside button,
+    .sunu-seller .workspace > aside button {
+        flex:1 1 125px;
+        font-size:13px;
+    }
+}
+
+@media(max-width:360px){
+
+    .sunu-client .product-image {
+        height:120px;
+    }
+
+    .sunu-client .hero h1 {
+        font-size:30px;
+    }
+
+    .sunu-client .products button {
+        padding:9px;
+        overflow-wrap:anywhere;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    button,.card {
+        transition:none !important;
+    }
+}

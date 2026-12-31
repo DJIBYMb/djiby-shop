@@ -1,0 +1,145 @@
+
+.mp-commercial-navigation {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:12px;
+    background:#edf7ef;
+    border-bottom:1px solid #d5e8d9;
+}
+
+.mp-commercial-button,
+.mp-commercial-navigation a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:42px;
+    padding:10px 16px;
+    border:0;
+    border-radius:8px;
+    background:#15803d;
+    color:white;
+    font:inherit;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+.mp-commercial-button:disabled {
+    opacity:.55;
+    cursor:wait;
+}
+
+.mp-commercial-dialog {
+    box-sizing:border-box;
+    width:min(820px,94vw);
+    max-height:88vh;
+    padding:0;
+    border:1px solid #d9e6dc;
+    border-radius:16px;
+    color:#17251c;
+    background:#f7faf8;
+    box-shadow:0 20px 70px #0003;
+}
+
+.mp-commercial-dialog::backdrop {
+    background:#10251c99;
+}
+
+.mp-commercial-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:20px;
+    background:white;
+    border-bottom:1px solid #d9e6dc;
+}
+
+.mp-commercial-header h2 {
+    margin:0;
+    color:#166534;
+    font-size:22px;
+}
+
+.mp-commercial-content {
+    display:grid;
+    gap:14px;
+    padding:20px;
+}
+
+.mp-commercial-card {
+    display:grid;
+    gap:10px;
+    padding:18px;
+    background:white;
+    border:1px solid #d9e6dc;
+    border-radius:12px;
+    overflow-wrap:anywhere;
+}
+
+.mp-commercial-card h3,
+.mp-commercial-card p {
+    margin:0;
+}
+
+.mp-commercial-dialog input,
+.mp-commercial-dialog select,
+.mp-commercial-dialog textarea {
+    box-sizing:border-box;
+    width:100%;
+    padding:12px;
+    border:1px solid #b8cdbd;
+    border-radius:8px;
+    background:white;
+    color:#17251c;
+    font:inherit;
+}
+
+.mp-commercial-dialog textarea {
+    min-height:100px;
+    resize:vertical;
+}
+
+.mp-commercial-message {
+    padding:12px;
+    border-left:3px solid #15803d;
+    background:#edf7ef;
+    border-radius:6px;
+    overflow-wrap:anywhere;
+    white-space:pre-wrap;
+}
+
+.mp-commercial-feedback {
+    padding:0 20px;
+    color:#9a3412;
+    overflow-wrap:anywhere;
+}
+
+@media(max-width:600px) {
+    .mp-commercial-content {
+        padding:12px;
+    }
+
+    .mp-commercial-header {
+        padding:12px;
+    }
+
+    .mp-commercial-header h2 {
+        font-size:18px;
+    }
+
+    .mp-commercial-navigation {
+        gap:6px;
+        padding:8px;
+    }
+
+    .mp-commercial-navigation button,
+    .mp-commercial-navigation a {
+        font-size:13px;
+        padding:8px 10px;
+    }
+}

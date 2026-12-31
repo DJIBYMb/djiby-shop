@@ -1,0 +1,216 @@
+
+.sunu-admin-statistics {
+    min-width:0;
+    margin-top:24px;
+    padding:20px;
+    background:#f8fafc;
+    color:#0f172a;
+    border:1px solid #dbe3ee;
+    border-radius:18px;
+}
+
+.sunu-admin-statistics * {
+    box-sizing:border-box;
+}
+
+.sunu-admin-statistics h2 {
+    margin:0 0 8px;
+    font-size:24px;
+}
+
+.sunu-admin-statistics h3 {
+    margin:0 0 16px;
+    font-size:18px;
+}
+
+.sunu-admin-statistics .stat-filters {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:20px 0;
+}
+
+.sunu-admin-statistics select,
+.sunu-admin-statistics button {
+    min-height:44px;
+    padding:10px 14px;
+    border-radius:10px;
+    border:1px solid #cbd5e1;
+}
+
+.sunu-admin-statistics button {
+    background:#1d4ed8;
+    color:white;
+    cursor:pointer;
+}
+
+.sunu-admin-statistics button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.sunu-admin-statistics .stat-grid {
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(100%,190px),1fr));
+    gap:12px;
+}
+
+.sunu-admin-statistics .stat-card {
+    min-width:0;
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:14px;
+    padding:16px;
+}
+
+.sunu-admin-statistics .stat-card span {
+    display:block;
+    font-size:13px;
+    color:#475569;
+}
+
+.sunu-admin-statistics .stat-card strong {
+    display:block;
+    margin-top:10px;
+    font-size:23px;
+    overflow-wrap:anywhere;
+}
+
+.sunu-admin-statistics .stat-section {
+    min-width:0;
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:14px;
+    padding:18px;
+    margin-top:16px;
+}
+
+.sunu-admin-statistics .stat-note {
+    font-size:13px;
+    color:#64748b;
+    line-height:1.6;
+}
+
+.sunu-admin-statistics .stat-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:12px 0;
+    border-bottom:1px solid #e2e8f0;
+    overflow-wrap:anywhere;
+}
+
+.sunu-admin-statistics .stat-chart {
+    display:flex;
+    align-items:flex-end;
+    gap:3px;
+    height:200px;
+    overflow-x:auto;
+    padding:8px 0;
+}
+
+.sunu-admin-statistics .stat-bar {
+    flex:1 0 5px;
+    min-width:5px;
+    background:#2563eb;
+    border-radius:3px 3px 0 0;
+    cursor:pointer;
+}
+
+.sunu-admin-statistics .stat-bar:hover,
+.sunu-admin-statistics .stat-bar:focus {
+    background:#1e40af;
+    outline:2px solid #93c5fd;
+}
+
+.sunu-admin-statistics .stat-warning {
+    padding:12px;
+    background:#fff7ed;
+    color:#9a3412;
+    border-radius:10px;
+}
+
+@media(max-width:600px){
+
+    .sunu-admin-statistics {
+        padding:12px;
+    }
+
+    .sunu-admin-statistics .stat-section {
+        padding:12px;
+    }
+
+    .sunu-admin-statistics .stat-filters>* {
+        flex:1 1 120px;
+        min-width:0;
+    }
+
+    .sunu-admin-statistics h2 {
+        font-size:20px;
+    }
+}
+
+
+/* SUNUSHOP_STATISTICS_29E3 */
+
+.sunu-admin-statistics {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+}
+
+.sunu-admin-statistics > div {
+    min-width:0;
+    max-width:100%;
+}
+
+.sunu-admin-statistics .stat-section {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+}
+
+.sunu-admin-statistics .stat-chart {
+    display:flex;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    overflow-x:auto;
+    overflow-y:hidden;
+    contain:inline-size;
+    overscroll-behavior-x:contain;
+}
+
+.sunu-admin-statistics .stat-bar {
+    flex:1 0 5px;
+    min-width:5px;
+    max-width:100%;
+}
+
+.sunu-admin-statistics .stat-note {
+    max-width:100%;
+    overflow-wrap:anywhere;
+}
+
+@media(max-width:600px){
+
+    #dashboard {
+        min-width:0;
+        max-width:100%;
+    }
+
+    .sunu-admin-statistics .stat-chart {
+        height:170px;
+    }
+
+    .sunu-admin-statistics .stat-grid {
+        min-width:0;
+        max-width:100%;
+    }
+}

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SunuShop - Espace vendeur</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="api.js" defer></script>
+    <script src="seller.js" defer></script>
+    <script src="shop-manager.js" defer></script>
+<link rel="stylesheet" href="/commercial-workspace.css">
+<link rel="stylesheet" href="/promotions.css">
+<link rel="stylesheet" href="/messaging.css">
+<script src="/messaging-panel.js" defer></script>
+<script src="messaging-workspace.js" defer></script>
+<!-- SUNUSHOP_MESSAGING_28F -->
+<link rel="stylesheet" href="/seller/statistics.css">
+<script src="/seller/statistics.js" defer></script>
+<link rel="stylesheet" href="/sunushop-design.css">
+<link rel="stylesheet" href="/sunushop-commerce.css">
+<link rel="icon" type="image/svg+xml" href="/sunushop-favicon.svg">
+<link rel="stylesheet" href="/sunushop-products.css">
+<link rel="stylesheet" href="/seller/seller-design.css">
+<script src="/seller/seller-design.js" defer></script>
+<link rel="stylesheet" href="/sunushop-unified.css">
+<script src="/sunushop-unified.js" defer></script>
+<link rel="stylesheet" href="/sunushop-final-design.css">
+<script src="/sunushop-final-design.js" defer></script>
+<link rel="stylesheet" href="/sunushop-final/responsive.css">
+    <link rel="stylesheet" href="/sunushop-final/final-design.css">
+<link rel="stylesheet" href="/stripe-finance.css">
+</head>
+<body class="sunu-seller sunu-unified">
+
+<header>
+    <a class="brand" href="/client/">SunuShop</a>
+    <span>Espace vendeur</span>
+    <button id="logout" hidden>Déconnexion</button>
+</header>
+
+<div id="message" role="status" aria-live="polite"></div>
+
+<section id="authentication">
+
+    <form id="login-form" class="panel">
+        <h1>Connexion vendeur</h1>
+
+        <label>Adresse e-mail
+            <input name="email" type="email"
+                autocomplete="username" required>
+        </label>
+
+        <label>Mot de passe
+            <input name="password" type="password"
+                autocomplete="current-password" required>
+        </label>
+
+        <button>Se connecter</button>
+
+        <p><a href="/client/">Créer ou vérifier mon compte</a></p>
+    </form>
+
+    <form id="mfa-form" class="panel" hidden>
+
+        <h2>Double authentification</h2>
+
+        <label>Méthode
+            <select name="method">
+                <option value="totp">Authenticator</option>
+                <option value="recovery">Code de récupération</option>
+            </select>
+        </label>
+
+        <label>Code de sécurité
+            <input name="code" autocomplete="one-time-code" required>
+        </label>
+
+        <button>Confirmer</button>
+
+    </form>
+
+</section>
+
+<section id="seller-status" class="panel" hidden>
+
+    <h1>Votre compte vendeur</h1>
+
+    <p id="status-description"></p>
+
+    <form id="seller-request-form" hidden>
+
+        <label>Nom commercial
+            <input name="businessName" required>
+        </label>
+
+        <label>Pays
+            <select name="country">
+                <option value="SN">Sénégal</option>
+                <option value="FR">France</option>
+            </select>
+        </label>
+
+        <button>Devenir vendeur</button>
+
+    </form>
+
+    <button id="refresh-status">Actualiser mon statut</button>
+
+</section>
+
+<div id="workspace" class="workspace" hidden>
+
+    <aside>
+
+        <h2 id="seller-name">Mon espace</h2>
+
+        <button data-page="dashboard">Tableau de bord</button>
+        <button data-page="shops">Mes boutiques</button>
+        <button data-page="products">Mes produits</button>
+        <button data-page="orders">Mes commandes</button>
+        <button data-page="finance">Mes finances</button>
+        <button data-page="notifications">Notifications</button>
+<button data-page="messaging" id="messaging-nav">Messages</button>
+
+        <a href="/client/">Voir la marketplace</a>
+
+    </aside>
+
+    <main>
+
+        <section id="dashboard" class="page">
+
+<div class="sunu-seller-heading">
+    <small>ESPACE VENDEUR SUNUSHOP</small>
+    <strong>Tableau de bord vendeur</strong>
+    <p>Retrouvez les indicateurs de votre activité commerciale et vos statistiques.</p>
+</div>
+
+
+            <h1>Tableau de bord vendeur</h1>
+
+            <div id="dashboard-stats" class="grid"></div>
+
+            <p class="notice">
+                Les opérations financières sont simulées.
+            </p>
+
+        </section>
+
+        <section id="shops" class="page" hidden>
+
+<div class="sunu-seller-heading">
+    <small>ESPACE VENDEUR SUNUSHOP</small>
+    <strong>Mes boutiques</strong>
+    <p>Gérez vos vitrines, vos informations commerciales et vos options de livraison.</p>
+</div>
+
+
+            <h1>Mes boutiques</h1>
+
+<div class="sunu-shop-introduction">
+
+    <strong>Votre vitrine commerciale SunuShop</strong>
+
+    <p>
+        Personnalisez votre boutique,
+        présentez votre activité et
+        organisez votre catalogue de produits.
+    </p>
+
+</div>
+
+
+            <form id="shop-form" class="panel">
+
+                <h2>Créer une boutique</h2>
+
+                <label>Nom de la boutique
+                    <input name="name" required>
+                </label>
+
+                <label>Description
+                    <textarea name="description"
+                        rows="5"></textarea>
+                </label>
+
+                <button>Créer ma boutique</button>
+
+            </form>
+
+            <div id="shop-list" class="grid"></div>
+
+        </section>
+
+        <section id="products" class="page" hidden>
+
+<div class="sunu-seller-heading">
+    <small>ESPACE VENDEUR SUNUSHOP</small>
+    <strong>Mes produits</strong>
+    <p>Gérez votre catalogue, vos photos, vos prix, vos stocks et vos promotions.</p>
+</div>
+
+
+            <h1>Mes produits</h1>
+
+            <form id="product-form" class="panel">
+
+                <h2>Ajouter un produit</h2>
+
+                <label>Boutique
+                    <select name="shopId" id="product-shop"
+                        required></select>
+                </label>
+
+                <label>Nom du produit
+                    <input name="name" maxlength="150" required>
+                </label>
+
+                <label>Description
+                    <textarea name="description"
+                        maxlength="4000" rows="5"></textarea>
+                </label>
+
+                <label>Catégorie
+                    <select name="category">
+                        <option value="Mode">Mode</option>
+                        <option value="Electronique">Électronique</option>
+                        <option value="Beaute">Beauté</option>
+                        <option value="Maison">Maison</option>
+                        <option value="Sport">Sport</option>
+                        <option value="Accessoires">Accessoires</option>
+                        <option value="Autres">Autres</option>
+                    </select>
+                </label>
+
+                <label>Devise
+                    <select name="currency">
+                        <option value="XOF">FCFA</option>
+                        <option value="EUR">Euro</option>
+                    </select>
+                </label>
+
+                <label>Prix de vente
+                    <input name="price" type="number"
+                        min="0.01" step="0.01" required>
+                </label>
+
+                <label>Quantité disponible
+                    <input name="stock" type="number"
+                        min="0" max="100000" step="1" required>
+                </label>
+
+                <button>Enregistrer le produit</button>
+
+            </form>
+
+            <div id="product-list"></div>
+
+        </section>
+
+        <section id="messaging" class="page" hidden>
+
+<div class="sunu-seller-heading">
+    <small>ESPACE VENDEUR SUNUSHOP</small>
+    <strong>Messagerie commerciale</strong>
+    <p>Communiquez avec vos clients depuis votre espace vendeur.</p>
+</div>
+<div id="messaging-panel"></div></section>
+<section id="orders" class="page" hidden>
+
+<div class="sunu-seller-heading">
+    <small>ESPACE VENDEUR SUNUSHOP</small>
+    <strong>Mes commandes</strong>
+    <p>Retrouvez vos ventes, vos livraisons et les demandes de vos clients.</p>
+</div>
+
+<div id="shipment-panel"></div>
+
+
+            <h1>Mes commandes</h1>
+
+            <div id="order-list"></div>
+
+        </section>
+
+        <section id="finance" class="page" hidden>
+
+<div class="sunu-seller-finance-notice">
+    <strong>Environnement de simulation</strong>
+    <p>
+        Les soldes et les retraits présentés
+        correspondent actuellement à un
+        environnement de test.
+        Aucun transfert d'argent réel
+        n'est effectué.
+    </p>
+</div>
+
+
+<div class="sunu-seller-heading">
+    <small>ESPACE VENDEUR SUNUSHOP</small>
+    <strong>Centre financier</strong>
+    <p>Consultez vos soldes, vos commissions et votre historique de retraits.</p>
+</div>
+
+
+            <h1>Mes finances</h1>
+
+            <p class="notice">
+                Aucun argent réel ne sera transféré.
+            </p>
+
+            <div id="balance-list" class="grid"></div>
+
+            <form id="withdrawal-form" class="panel">
+
+                <h2>Demander un retrait simulé</h2>
+
+                <label>Devise
+                    <select name="currency">
+                        <option value="XOF">FCFA</option>
+                        <option value="EUR">Euro</option>
+                    </select>
+                </label>
+
+                <label>Montant
+                    <input name="amount" type="number"
+                        min="0.01" step="0.01" required>
+                </label>
+
+                <button>Demander un retrait</button>
+
+            </form>
+
+            <h2>Historique des retraits</h2>
+
+            <div id="withdrawal-list"></div>
+
+        </section>
+
+        <section id="notifications" class="page" hidden>
+
+<div class="sunu-seller-heading">
+    <small>ESPACE VENDEUR SUNUSHOP</small>
+    <strong>Notifications</strong>
+    <p>Suivez les informations concernant votre activité sur SunuShop.</p>
+</div>
+
+
+            <h1>Mes notifications</h1>
+
+            <div id="notification-list"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+    SUNUSHOP MARKETPLACE — Version expérimentale
+</footer>
+
+<script src="delivery.js" defer></script>
+<script src="/commercial-workspace.js" defer></script>
+<script src="commercial.js" defer></script>
+<footer class="mp-legal-footer"><a href="/legal/">Conditions et confidentialite</a></footer>
+<link rel="stylesheet" href="/claims-panel.css">
+<script src="/claims-panel.js" defer></script>
+<script src="claims-workspace.js" defer></script>
+<script src="/promotions-panel.js" defer></script>
+<script src="promotions.js" defer></script>
+<!-- SUNUSHOP_FINAL_C1 -->
+<script src="stripe-finance.js" defer></script>
+</body>
+</html>
+<!-- SUNUSHOP_CLAIMS_26F -->
+
+<!-- SUNUSHOP_PROMOTIONS_27E -->

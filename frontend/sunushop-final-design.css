@@ -1,0 +1,179 @@
+
+/* SUNUSHOP_FINAL_DESIGN_30J2 */
+
+body.sunu-unified .sunu-final-footer {
+
+    display:block;
+
+    width:100%;
+
+    max-width:100%;
+
+    margin:36px 0 0;
+
+    padding:clamp(22px,4vw,42px);
+
+    background:#0f172a;
+
+    color:#e2e8f0;
+
+    border-top:4px solid #f97316;
+
+    box-sizing:border-box;
+
+    overflow-wrap:anywhere;
+
+    text-align:left;
+}
+
+body.sunu-unified .sunu-final-footer-brand {
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:22px;
+}
+
+body.sunu-unified .sunu-final-footer-brand img {
+
+    width:42px;
+
+    height:42px;
+
+    object-fit:contain;
+}
+
+body.sunu-unified .sunu-final-footer-brand strong {
+
+    font-size:26px;
+
+    font-weight:850;
+
+    color:#ffffff;
+
+    letter-spacing:-.04em;
+}
+
+body.sunu-unified .sunu-final-footer-content {
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(240px,100%),1fr));
+
+    gap:24px;
+
+    min-width:0;
+}
+
+body.sunu-unified .sunu-final-footer-group {
+
+    min-width:0;
+
+    max-width:100%;
+
+    color:#e2e8f0;
+
+    font-size:14px;
+
+    line-height:1.8;
+}
+
+body.sunu-unified .sunu-final-footer-group a {
+
+    color:#fed7aa;
+
+    text-decoration:underline;
+
+    text-underline-offset:3px;
+}
+
+body.sunu-unified .sunu-final-footer-group h1,
+body.sunu-unified .sunu-final-footer-group h2,
+body.sunu-unified .sunu-final-footer-group h3,
+body.sunu-unified .sunu-final-footer-group strong {
+
+    color:#ffffff;
+}
+
+body.sunu-unified .sunu-final-footer-group p {
+
+    color:#e2e8f0;
+}
+
+body.sunu-unified .sunu-final-footer-group nav {
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+}
+
+body.sunu-unified .sunu-final-footer-group
+.sunu-commercial-footer {
+
+    margin:0;
+
+    padding:0;
+
+    background:transparent;
+
+    border:0;
+}
+
+body.sunu-unified .sunu-final-footer-group
+.sunu-commercial-footer a {
+
+    color:#fed7aa;
+}
+
+body.sunu-unified .sunu-final-footer a:focus-visible {
+
+    outline:3px solid #f97316;
+
+    outline-offset:4px;
+}
+
+body.sunu-unified .sunu-final-footer-group
+.sunu-footer-secondary {
+
+    margin:0;
+
+    padding:0;
+}
+
+@media(max-width:600px){
+
+    body.sunu-unified .sunu-final-footer {
+
+        margin-top:24px;
+
+        padding:24px 18px;
+    }
+
+    body.sunu-unified .sunu-final-footer-content {
+
+        grid-template-columns:minmax(0,1fr);
+
+        gap:18px;
+    }
+
+    body.sunu-unified .sunu-final-footer-brand strong {
+
+        font-size:23px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    body.sunu-unified .sunu-final-footer * {
+
+        transition:none !important;
+
+        animation:none !important;
+    }
+}

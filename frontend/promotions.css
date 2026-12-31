@@ -1,0 +1,183 @@
+
+.sunu-promo-panel{
+    margin:24px 0;
+    padding:20px;
+    border:1px solid #dce3e9;
+    border-radius:16px;
+    background:#f8fafc;
+    color:#172033;
+}
+
+.sunu-promo-grid{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(240px,1fr));
+    gap:14px;
+    margin-top:16px;
+}
+
+.sunu-promo-card{
+    padding:18px;
+    margin:12px 0;
+    background:#fff;
+    color:#172033;
+    border:1px solid #dce3e9;
+    border-radius:14px;
+    overflow-wrap:anywhere;
+}
+
+.sunu-promo-card h3{
+    margin:0 0 12px;
+}
+
+.sunu-promo-discount{
+    color:#15803d;
+    font-size:1.25rem;
+    font-weight:800;
+}
+
+.sunu-promo-card del{
+    color:#64748b;
+}
+
+.sunu-promo-countdown{
+    color:#b91c1c;
+    font-weight:700;
+}
+
+.sunu-promo-form{
+    display:grid;
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+    gap:14px;
+    margin:20px 0;
+}
+
+.sunu-promo-form h3,
+.sunu-promo-form button{
+    grid-column:1/-1;
+}
+
+.sunu-promo-form label{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    min-width:0;
+}
+
+.sunu-promo-form input,
+.sunu-promo-form select{
+    width:100%;
+    box-sizing:border-box;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+    background:#fff;
+    color:#172033;
+}
+
+.sunu-promo-button{
+    padding:12px 18px;
+    border:0;
+    border-radius:9px;
+    background:#15803d;
+    color:white;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.sunu-promo-button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.sunu-promo-feedback{
+    font-weight:600;
+    overflow-wrap:anywhere;
+}
+
+@media(max-width:600px){
+
+    .sunu-promo-panel{
+        padding:12px;
+    }
+
+    .sunu-promo-form,
+    .sunu-promo-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* SUNUSHOP_PROMOTIONS_27E */
+
+.sunu-catalog-price{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:7px;
+    margin:10px 0;
+    overflow-wrap:anywhere;
+}
+
+.sunu-catalog-price p{
+    margin:0;
+}
+
+.sunu-catalog-price del{
+    color:#64748b;
+    font-size:1rem;
+}
+
+.sunu-catalog-price small{
+    color:#475569;
+    font-size:.78rem;
+    line-height:1.4;
+}
+
+.sunu-catalog-badge{
+    display:inline-block;
+    background:#b91c1c;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:8px;
+    font-weight:800;
+}
+
+.sunu-catalog-final-price{
+    color:#15803d;
+    font-size:1.45rem;
+    font-weight:800;
+}
+
+.sunu-catalog-condition{
+    background:#fff7ed;
+    color:#9a3412;
+    border-radius:8px;
+    padding:8px;
+    font-size:.85rem;
+}
+
+#current-promotions{
+    margin:24px 0;
+    padding:16px;
+    border:1px solid #fed7aa;
+    border-radius:16px;
+    background:#fffaf5;
+}
+
+#current-promotions[hidden]{
+    display:none !important;
+}
+
+@media(max-width:600px){
+
+    #current-promotions{
+        padding:10px;
+    }
+
+    .sunu-catalog-final-price{
+        font-size:1.2rem;
+    }
+}
+
+/* SUNUSHOP_PROMOTIONS_27F2 */

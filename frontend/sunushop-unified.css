@@ -1,0 +1,335 @@
+
+/* SUNUSHOP_UNIFIED_30I */
+
+:root {
+    --su-primary:#0f172a;
+    --su-secondary:#334155;
+    --su-orange:#f97316;
+    --su-action:#c2410c;
+    --su-success:#15803d;
+    --su-danger:#b91c1c;
+    --su-warning:#b45309;
+    --su-background:#f8fafc;
+    --su-surface:#ffffff;
+    --su-text:#1e293b;
+    --su-muted:#64748b;
+    --su-border:#e2e8f0;
+    --su-radius:14px;
+    --su-shadow:0 6px 24px rgba(15,23,42,.05);
+}
+
+/* COMMON FOUNDATIONS */
+
+.sunu-unified {
+    font-family:system-ui,-apple-system,
+        BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--su-background);
+    color:var(--su-text);
+    line-height:1.55;
+}
+
+.sunu-unified *,
+.sunu-unified *::before,
+.sunu-unified *::after {
+    box-sizing:border-box;
+}
+
+.sunu-unified [hidden] {
+    display:none !important;
+}
+
+.sunu-unified main,
+.sunu-unified section,
+.sunu-unified form {
+    min-width:0;
+}
+
+.sunu-unified img {
+    max-width:100%;
+}
+
+.sunu-unified h1,
+.sunu-unified h2,
+.sunu-unified h3 {
+    letter-spacing:-.025em;
+    overflow-wrap:anywhere;
+}
+
+.sunu-unified p {
+    overflow-wrap:anywhere;
+}
+
+.sunu-unified button,
+.sunu-unified input,
+.sunu-unified select,
+.sunu-unified textarea {
+    font-family:inherit;
+}
+
+/* BUTTONS */
+
+.sunu-unified button {
+    border-radius:10px;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    transition:
+        background-color .15s ease,
+        border-color .15s ease,
+        box-shadow .15s ease;
+}
+
+.sunu-unified button:not(:disabled) {
+    cursor:pointer;
+}
+
+.sunu-unified button:disabled {
+    cursor:not-allowed;
+}
+
+.sunu-unified button:focus-visible,
+.sunu-unified a:focus-visible,
+.sunu-unified input:focus-visible,
+.sunu-unified select:focus-visible,
+.sunu-unified textarea:focus-visible,
+.sunu-unified summary:focus-visible {
+    outline:3px solid #f97316;
+    outline-offset:3px;
+}
+
+/* FORM CONTROLS */
+
+.sunu-unified input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.sunu-unified select,
+.sunu-unified textarea {
+    max-width:100%;
+    min-width:0;
+    border-radius:10px;
+}
+
+.sunu-unified input[type="checkbox"],
+.sunu-unified input[type="radio"] {
+    accent-color:var(--su-action);
+}
+
+.sunu-unified textarea {
+    resize:vertical;
+}
+
+.sunu-unified label {
+    overflow-wrap:anywhere;
+}
+
+.sunu-unified fieldset {
+    min-width:0;
+    max-width:100%;
+    border:1px solid var(--su-border);
+    border-radius:12px;
+}
+
+/* HEADER AND BRAND */
+
+.sunu-unified .brand {
+    font-weight:850;
+    letter-spacing:-.045em;
+}
+
+.sunu-unified .brand span {
+    color:var(--su-action);
+}
+
+/* COMMON PANELS */
+
+.sunu-unified .panel,
+.sunu-unified .card {
+    min-width:0;
+    max-width:100%;
+    border-radius:var(--su-radius);
+}
+
+.sunu-unified .actions {
+    flex-wrap:wrap;
+    min-width:0;
+}
+
+.sunu-unified .actions > * {
+    max-width:100%;
+}
+
+/* SECTION HEADINGS */
+
+.sunu-unified .sunu-account-heading,
+.sunu-unified .sunu-seller-heading,
+.sunu-unified .sunu-admin-heading {
+    background:linear-gradient(
+        125deg,#0f172a,#334155
+    );
+    border-radius:20px;
+    color:white;
+}
+
+.sunu-unified .sunu-account-heading strong,
+.sunu-unified .sunu-seller-heading strong,
+.sunu-unified .sunu-admin-heading strong {
+    color:white;
+    letter-spacing:-.035em;
+}
+
+.sunu-unified .sunu-account-heading small,
+.sunu-unified .sunu-seller-heading small,
+.sunu-unified .sunu-admin-heading small {
+    color:#fed7aa;
+}
+
+/* EXISTING STATUS MESSAGES */
+
+.sunu-unified #message {
+    overflow-wrap:anywhere;
+}
+
+.sunu-unified #message:not(:empty) {
+    padding:13px 16px;
+    margin:12px 0;
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+    background:#f1f5f9;
+    color:#334155;
+    line-height:1.6;
+}
+
+.sunu-unified #message.sunu-status-success:not(:empty) {
+    background:#f0fdf4;
+    border-color:#bbf7d0;
+    color:#166534;
+}
+
+.sunu-unified #message.sunu-status-error:not(:empty) {
+    background:#fef2f2;
+    border-color:#fecaca;
+    color:#991b1b;
+}
+
+.sunu-unified #message.sunu-status-warning:not(:empty) {
+    background:#fffbeb;
+    border-color:#fde68a;
+    color:#92400e;
+}
+
+/* EXISTING LOADING INDICATORS */
+
+.sunu-unified [aria-busy="true"] {
+    cursor:progress;
+}
+
+.sunu-unified button[aria-busy="true"] {
+    opacity:.8;
+}
+
+/* DIALOGS */
+
+.sunu-unified dialog {
+    max-width:calc(100vw - 28px);
+    max-height:90vh;
+    max-height:90dvh;
+    border:1px solid var(--su-border);
+    border-radius:18px;
+    padding:clamp(16px,3vw,28px);
+    box-shadow:0 24px 80px rgba(15,23,42,.22);
+    overflow:auto;
+}
+
+.sunu-unified dialog::backdrop {
+    background:rgba(15,23,42,.72);
+}
+
+.sunu-unified dialog img {
+    max-width:100%;
+    object-fit:contain;
+}
+
+/* SPECIALIZED WORKSPACES */
+
+.sunu-unified #messaging-panel,
+.sunu-unified #shipment-panel,
+.sunu-unified #delivery-panel,
+.sunu-unified #sunushop-statistics,
+.sunu-unified #sunushop-admin-statistics {
+    min-width:0;
+    max-width:100%;
+}
+
+.sunu-unified #messaging-panel button,
+.sunu-unified #shipment-panel button,
+.sunu-unified #delivery-panel button {
+    border-radius:10px;
+}
+
+.sunu-unified #messaging-panel textarea,
+.sunu-unified #delivery-panel input,
+.sunu-unified #shipment-panel input {
+    max-width:100%;
+}
+
+.sunu-unified #messaging-panel img {
+    border-radius:10px;
+}
+
+/* FINANCIAL NOTICES */
+
+.sunu-unified .sunu-seller-finance-notice,
+.sunu-unified .sunu-admin-finance-notice {
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    border-radius:14px;
+    color:#9a3412;
+    line-height:1.7;
+}
+
+/* FOOTERS */
+
+.sunu-unified footer {
+    overflow-wrap:anywhere;
+    line-height:1.7;
+}
+
+.sunu-unified footer a {
+    text-underline-offset:3px;
+}
+
+.sunu-unified footer.sunu-footer-secondary {
+    font-size:13px;
+}
+
+/* RESPONSIVE FOUNDATIONS */
+
+@media(max-width:600px){
+
+    .sunu-unified input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .sunu-unified select,
+    .sunu-unified textarea {
+        font-size:16px;
+    }
+
+    .sunu-unified .sunu-account-heading,
+    .sunu-unified .sunu-seller-heading,
+    .sunu-unified .sunu-admin-heading {
+        padding:20px;
+        border-radius:16px;
+    }
+
+    .sunu-unified dialog {
+        padding:16px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce){
+
+    .sunu-unified *,
+    .sunu-unified *::before,
+    .sunu-unified *::after {
+        scroll-behavior:auto !important;
+        transition:none !important;
+        animation:none !important;
+    }
+}

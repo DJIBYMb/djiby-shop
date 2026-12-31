@@ -1,0 +1,38 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="260" height="72"
+     viewBox="0 0 260 72"
+     role="img"
+     aria-label="SunuShop">
+
+    <rect x="4" y="4"
+          width="64" height="64"
+          rx="17"
+          fill="#0f172a"/>
+
+    <path d="M19 27 H53 L56 55 H16 Z"
+          fill="#f97316"/>
+
+    <path d="M27 29 V22
+             A9 9 0 0 1 45 22
+             V29"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="4"
+          stroke-linecap="round"/>
+
+    <path d="M26 40 L33 47 L46 34"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <text x="80" y="46"
+          font-family="Arial,sans-serif"
+          font-size="32"
+          font-weight="800"
+          letter-spacing="-1.5"
+          fill="#0f172a">Sunu<tspan
+          fill="#c2410c">Shop</tspan></text>
+</svg>

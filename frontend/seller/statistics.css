@@ -1,0 +1,146 @@
+
+.sunu-statistics {
+    margin:24px 0;
+    padding:20px;
+    background:#fff;
+    color:#182337;
+    border:1px solid #e1e7ef;
+    border-radius:18px;
+    min-width:0;
+}
+
+.sunu-statistics * {
+    box-sizing:border-box;
+}
+
+.sunu-statistics h2 {
+    font-size:24px;
+    margin:0 0 8px;
+}
+
+.sunu-statistics h3 {
+    font-size:17px;
+    margin:0 0 14px;
+}
+
+.sunu-stat-filters {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:20px 0;
+}
+
+.sunu-statistics select,
+.sunu-statistics button {
+    border:1px solid #dce4ee;
+    border-radius:9px;
+    padding:10px 14px;
+    max-width:100%;
+}
+
+.sunu-statistics button {
+    background:#087f5b;
+    color:white;
+    cursor:pointer;
+}
+
+.sunu-stat-grid {
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(170px,1fr));
+    gap:12px;
+}
+
+.sunu-stat-card {
+    border:1px solid #e1e7ef;
+    background:#f7f9fc;
+    border-radius:12px;
+    padding:16px;
+    min-width:0;
+}
+
+.sunu-stat-card strong {
+    display:block;
+    font-size:23px;
+    margin:8px 0;
+    overflow-wrap:anywhere;
+}
+
+.sunu-stat-note {
+    font-size:12px;
+    color:#617087;
+}
+
+.sunu-stat-section {
+    margin-top:24px;
+    border:1px solid #e1e7ef;
+    padding:16px;
+    border-radius:12px;
+}
+
+.sunu-stat-chart {
+    display:flex;
+    align-items:flex-end;
+    height:220px;
+    gap:3px;
+    padding-top:15px;
+    overflow:hidden;
+}
+
+.sunu-stat-bar {
+    flex:1;
+    min-width:0;
+    background:#0ca678;
+    border-radius:4px 4px 0 0;
+}
+
+.sunu-stat-bar:hover,
+.sunu-stat-bar:focus {
+    background:#075e48;
+}
+
+.sunu-stat-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid #edf1f5;
+    overflow-wrap:anywhere;
+}
+
+.sunu-stat-row:last-child {
+    border-bottom:0;
+}
+
+.sunu-stat-alert {
+    background:#fff7e6;
+    color:#8b5a00;
+    padding:12px;
+    border-radius:9px;
+}
+
+@media(max-width:600px){
+
+    .sunu-statistics {
+        padding:12px;
+    }
+
+    .sunu-stat-grid {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+    }
+
+    .sunu-stat-card {
+        padding:12px;
+    }
+
+    .sunu-stat-card strong {
+        font-size:18px;
+    }
+
+    .sunu-stat-chart {
+        height:150px;
+        gap:1px;
+    }
+}

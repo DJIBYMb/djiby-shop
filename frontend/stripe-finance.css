@@ -1,0 +1,92 @@
+.sunu-stripe-panel {
+    margin: 20px 0;
+    padding: 22px;
+    background: #fff;
+    color: #172033;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15,23,42,.06);
+}
+
+.sunu-stripe-panel h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+}
+
+.sunu-stripe-notice {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 9px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 14px;
+}
+
+.sunu-stripe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.sunu-stripe-card {
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.sunu-stripe-card strong {
+    display: block;
+    margin-top: 10px;
+    font-size: 22px;
+}
+
+.sunu-stripe-panel button {
+    background: #047857;
+    color: white;
+    padding: 11px 16px;
+    margin: 5px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sunu-stripe-panel button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.sunu-stripe-panel input,
+.sunu-stripe-panel select {
+    max-width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.sunu-stripe-message {
+    padding: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.sunu-stripe-history {
+    max-height: 360px;
+    overflow: auto;
+}
+
+.sunu-stripe-history article {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+@media(max-width:600px) {
+    .sunu-stripe-panel {
+        padding: 14px;
+    }
+
+    .sunu-stripe-grid {
+        grid-template-columns: 1fr;
+    }
+}

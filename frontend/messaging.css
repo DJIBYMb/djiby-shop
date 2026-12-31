@@ -1,0 +1,130 @@
+
+.sunu-msg-layout{
+    display:grid;
+    grid-template-columns:minmax(210px,280px) minmax(0,1fr);
+    gap:16px;
+    margin:16px 0;
+}
+
+.sunu-msg-sidebar,.sunu-msg-thread{
+    border:1px solid #dce3e8;
+    border-radius:14px;
+    padding:16px;
+    background:#fff;
+    color:#17212b;
+    min-width:0;
+}
+
+.sunu-msg-conversation{
+    display:block;
+    width:100%;
+    margin:8px 0;
+    padding:12px;
+    text-align:left;
+    overflow-wrap:anywhere;
+}
+
+.sunu-msg-conversation.active{
+    background:#146c43;
+    color:white;
+}
+
+.sunu-msg-history{
+    height:440px;
+    overflow-y:auto;
+    padding:12px;
+    background:#f0f4f3;
+    border-radius:12px;
+    margin:12px 0;
+}
+
+.sunu-msg-bubble{
+    width:fit-content;
+    max-width:85%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:14px;
+    overflow-wrap:anywhere;
+    color:#17212b;
+}
+
+.sunu-msg-bubble p{
+    white-space:pre-wrap;
+    margin:8px 0;
+}
+
+.sunu-msg-bubble.own{
+    margin-left:auto;
+    background:#d8f3dc;
+}
+
+.sunu-msg-bubble.received{
+    background:#fff;
+    border:1px solid #dce3e8;
+}
+
+.sunu-msg-bubble small{
+    display:block;
+    font-size:11px;
+    color:#52616b;
+}
+
+.sunu-msg-bubble button{
+    margin-top:8px;
+    font-size:12px;
+}
+
+.sunu-msg-composer{
+    display:grid;
+    gap:10px;
+}
+
+.sunu-msg-composer[hidden]{
+    display:none;
+}
+
+.sunu-msg-composer textarea{
+    width:100%;
+    box-sizing:border-box;
+    resize:vertical;
+    padding:12px;
+    border:1px solid #ccd5dc;
+    border-radius:10px;
+    font:inherit;
+}
+
+.sunu-msg-photo{
+    display:block;
+    max-width:100%;
+    max-height:320px;
+    object-fit:contain;
+    border-radius:8px;
+}
+
+.sunu-msg-status{
+    color:#a34716;
+}
+
+.sunu-contact-seller{
+    margin:8px 0;
+}
+
+@media(max-width:700px){
+
+    .sunu-msg-layout{
+        grid-template-columns:minmax(0,1fr);
+    }
+
+    .sunu-msg-sidebar{
+        max-height:240px;
+        overflow-y:auto;
+    }
+
+    .sunu-msg-history{
+        height:360px;
+    }
+
+    .sunu-msg-bubble{
+        max-width:90%;
+    }
+}

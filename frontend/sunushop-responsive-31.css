@@ -1,0 +1,195 @@
+
+
+/* SUNUSHOP RESPONSIVE AVANCE 31 */
+
+html {
+    -webkit-text-size-adjust:100%;
+}
+
+body.sunu-premium {
+    min-width:0;
+}
+
+body.sunu-premium #sunu-demo-workspace,
+body.sunu-premium .sunu-demo-content,
+body.sunu-premium .sunu-demo-grid,
+body.sunu-premium .sunu-demo-card,
+body.sunu-premium .sunu-demo-details {
+    box-sizing:border-box;
+    min-width:0;
+    max-width:100%;
+}
+
+body.sunu-premium #sunu-demo-workspace {
+    width:100%;
+    padding:clamp(10px,2.5vw,32px);
+}
+
+body.sunu-premium .sunu-demo-card {
+    overflow-wrap:anywhere;
+}
+
+body.sunu-premium #sunu-demo-workspace table {
+    display:block;
+    max-width:100%;
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+}
+
+body.sunu-premium .sunu-demo-chart {
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+}
+
+body.sunu-premium #sunu-demo-workspace button,
+body.sunu-premium #sunu-demo-workspace select,
+body.sunu-premium #sunu-demo-workspace input {
+    min-height:44px;
+    max-width:100%;
+    touch-action:manipulation;
+}
+
+body.sunu-premium #sunu-demo-workspace img {
+    max-width:100%;
+    height:auto;
+}
+
+body.sunu-premium .sunu-mobile-navigation {
+    display:none;
+}
+
+body.sunu-premium .sunu-mobile-navigation[hidden] {
+    display:none !important;
+}
+
+body.sunu-premium .sunu-mobile-navigation button {
+    min-width:0;
+    min-height:54px;
+    border:0;
+    border-radius:9px;
+    background:#1c3656;
+    color:#fff;
+    font:600 11px system-ui,sans-serif;
+    overflow-wrap:anywhere;
+    padding:6px 3px;
+    cursor:pointer;
+}
+
+body.sunu-premium .sunu-mobile-navigation button[aria-current="page"] {
+    background:#f59e0b;
+    color:#10243e;
+}
+
+body.sunu-premium .sunu-mobile-icon {
+    display:block;
+    font-size:19px;
+    line-height:1.3;
+    margin-bottom:3px;
+}
+
+body.sunu-premium .sunu-mobile-navigation button:focus-visible {
+    outline:3px solid #f59e0b;
+    outline-offset:2px;
+}
+
+@media(max-width:768px){
+
+    body.sunu-premium > header {
+        flex-wrap:wrap;
+        gap:10px;
+        min-width:0;
+    }
+
+    body.sunu-premium #sunu-demo-workspace {
+        padding:10px;
+        margin:8px auto;
+    }
+
+    body.sunu-premium .sunu-demo-grid {
+        grid-template-columns:minmax(0,1fr);
+        gap:12px;
+    }
+
+    body.sunu-premium .sunu-demo-card {
+        padding:14px;
+    }
+
+    body.sunu-premium .sunu-demo-nav {
+        gap:7px;
+        padding:9px;
+    }
+
+    body.sunu-premium .sunu-demo-nav button {
+        flex:1 1 125px;
+        min-width:0;
+        white-space:normal;
+    }
+
+    body.sunu-premium #sunu-demo-workspace select,
+    body.sunu-premium #sunu-demo-workspace input {
+        font-size:16px;
+    }
+
+    body.sunu-premium.sunu-mobile-connected {
+        padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));
+    }
+
+    body.sunu-premium .sunu-mobile-navigation:not([hidden]) {
+        position:fixed;
+        z-index:1000;
+        bottom:0;
+        left:0;
+        right:0;
+        display:grid;
+        grid-template-columns:repeat(5,minmax(0,1fr));
+        gap:4px;
+        padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));
+        background:#10243e;
+        border-top:2px solid #f59e0b;
+        box-shadow:0 -4px 20px rgba(16,36,62,.18);
+    }
+
+    body.sunu-premium .sunu-premium-footer-grid {
+        grid-template-columns:minmax(0,1fr);
+    }
+
+    body.sunu-premium .sunu-demo-details {
+        padding:12px;
+    }
+}
+
+@media(min-width:769px) and (max-width:1024px){
+
+    body.sunu-premium .sunu-demo-grid {
+        grid-template-columns:
+            repeat(auto-fit,minmax(min(100%,220px),1fr));
+    }
+}
+
+@media(max-width:340px){
+
+    body.sunu-premium .sunu-demo-card {
+        padding:10px;
+    }
+
+    body.sunu-premium .sunu-demo-nav button {
+        flex-basis:100px;
+        font-size:12px;
+    }
+
+    body.sunu-premium .sunu-mobile-navigation button {
+        font-size:10px;
+    }
+}
+
+@media(orientation:landscape) and (max-height:450px){
+
+    body.sunu-premium .sunu-mobile-navigation:not([hidden]) {
+        position:static;
+    }
+
+    body.sunu-premium.sunu-mobile-connected {
+        padding-bottom:0;
+    }
+}
+

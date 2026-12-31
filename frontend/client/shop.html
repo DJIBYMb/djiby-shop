@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Boutiques - SunuShop</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="/sunushop-favicon.svg">
+
+    <link rel="stylesheet"
+          href="/client/shop-public.css">
+
+    <script src="/client/shop-public.js" defer></script>
+
+<link rel="stylesheet" href="/sunushop-unified.css">
+<script src="/sunushop-unified.js" defer></script>
+<link rel="stylesheet" href="/sunushop-final-design.css">
+<script src="/sunushop-final-design.js" defer></script>
+</head>
+
+<body class="sunu-unified">
+
+<header class="shop-header">
+
+    <a href="/client/" class="brand">
+        <img src="/sunushop-logo.svg"
+             alt="SunuShop">
+    </a>
+
+    <nav>
+        <a href="/client/">Accueil</a>
+        <a href="/client/shop.html">Boutiques</a>
+        <a href="/seller/">Espace vendeur</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <div id="shop-status"
+         role="status"
+         aria-live="polite">
+        Chargement du catalogue...
+    </div>
+
+    <section id="shop-directory" hidden>
+
+        <div class="directory-hero">
+            <p class="eyebrow">SUNUSHOP MARKETPLACE</p>
+            <h1>Explorez nos boutiques</h1>
+            <p>
+                Retrouvez les vendeurs et leurs produits
+                disponibles sur SunuShop.
+            </p>
+        </div>
+
+        <div id="directory-list"
+             class="directory-grid"></div>
+
+    </section>
+
+    <section id="shop-view" hidden>
+
+        <a href="/client/shop.html"
+           class="back-link">
+            Retour aux boutiques
+        </a>
+
+        <div class="shop-hero">
+
+            <img id="shop-banner"
+                 alt="Bannière de la boutique"
+                 hidden>
+
+            <div class="shop-identity">
+
+                <img id="shop-logo"
+                     alt="Logo de la boutique"
+                     hidden>
+
+                <div>
+                    <p class="eyebrow">
+                        BOUTIQUE SUNUSHOP
+                    </p>
+                    <h1 id="shop-name"></h1>
+                    <p id="shop-count"></p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p id="shop-description" hidden></p>
+
+        <div class="shop-information">
+
+            <article>
+                <strong>Livraison</strong>
+                <p>
+                    Tarifs et options selon
+                    votre destination.
+                </p>
+            </article>
+
+            <article id="pickup-information">
+                <strong>Retrait en boutique</strong>
+                <p id="pickup-status">
+                    Disponibilité à confirmer.
+                </p>
+            </article>
+
+            <article>
+                <strong>Informations commerciales</strong>
+                <p>
+                    Consultez les conditions
+                    de la marketplace.
+                </p>
+                <a href="/legal/">
+                    Informations juridiques
+                </a>
+            </article>
+
+        </div>
+
+        <div class="catalog-heading">
+            <h2>Produits de la boutique</h2>
+            <p id="result-count"></p>
+        </div>
+
+        <div class="shop-filters">
+
+            <input id="shop-search"
+                   type="search"
+                   placeholder="Rechercher dans cette boutique"
+                   aria-label="Rechercher dans cette boutique">
+
+            <select id="shop-category"
+                    aria-label="Catégorie">
+                <option value="">
+                    Toutes les catégories
+                </option>
+            </select>
+
+            <select id="shop-sort"
+                    aria-label="Trier les produits">
+
+                <option value="default">
+                    Tous les produits
+                </option>
+
+                <option value="name">
+                    Nom du produit
+                </option>
+
+                <option value="available">
+                    Produits disponibles
+                </option>
+
+                <option value="promotion">
+                    Promotions
+                </option>
+
+            </select>
+
+        </div>
+
+        <div id="shop-products"
+             class="product-grid"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>SunuShop Marketplace</strong>
+    <p>
+        Version expérimentale.
+        Paiements simulés.
+    </p>
+    <a href="/legal/">
+        Conditions et confidentialité
+    </a>
+</footer>
+
+</body>
+</html>

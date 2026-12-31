@@ -1,0 +1,479 @@
+
+/* SUNUSHOP_SELLER_30G */
+
+.sunu-seller {
+    background:#f8fafc;
+    color:#0f172a;
+}
+
+.sunu-seller [hidden] {
+    display:none !important;
+}
+
+/* HEADER */
+
+.sunu-seller > header {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:16px;
+    background:white;
+    border-bottom:1px solid #e2e8f0;
+    padding:18px 24px;
+}
+
+.sunu-seller > header .brand {
+    color:#0f172a;
+    font-weight:850;
+    font-size:25px;
+    text-decoration:none;
+}
+
+.sunu-seller > header button {
+    min-height:42px;
+    border-radius:10px;
+}
+
+/* WORKSPACE */
+
+.sunu-seller .workspace {
+    min-width:0;
+    gap:22px;
+}
+
+.sunu-seller .workspace > main {
+    min-width:0;
+    max-width:100%;
+}
+
+.sunu-seller .workspace aside {
+    background:#0f172a;
+    color:white;
+    border-radius:16px;
+    padding:18px;
+    min-width:0;
+}
+
+.sunu-seller .workspace aside h2 {
+    color:white;
+    font-size:19px;
+}
+
+.sunu-seller .workspace aside p {
+    color:#cbd5e1;
+    overflow-wrap:anywhere;
+}
+
+.sunu-seller .workspace aside a {
+    color:#e2e8f0;
+}
+
+.sunu-seller .workspace aside button[data-page] {
+    width:100%;
+    min-height:46px;
+    padding:12px 14px;
+    margin:4px 0;
+    text-align:left;
+    border:1px solid transparent;
+    border-radius:10px;
+    background:transparent;
+    color:#e2e8f0;
+    font-size:14px;
+    font-weight:650;
+    overflow-wrap:anywhere;
+}
+
+.sunu-seller .workspace aside button[data-page]:hover {
+    background:#334155;
+    color:white;
+}
+
+.sunu-seller .workspace aside button[aria-current="page"] {
+    background:#c2410c;
+    color:white;
+    border-color:#c2410c;
+}
+
+/* PAGE HEADINGS */
+
+.sunu-seller-heading {
+    position:relative;
+    overflow:hidden;
+    padding:clamp(22px,4vw,40px);
+    border-radius:20px;
+    background:linear-gradient(
+        125deg,#0f172a,#334155
+    );
+    color:white;
+    margin-bottom:24px;
+}
+
+.sunu-seller-heading::after {
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    border:28px solid rgba(255,255,255,.05);
+    border-radius:50%;
+    right:-70px;
+    bottom:-90px;
+    pointer-events:none;
+}
+
+.sunu-seller-heading small {
+    display:block;
+    color:#fed7aa;
+    font-weight:800;
+    font-size:12px;
+    letter-spacing:1.5px;
+    margin-bottom:12px;
+}
+
+.sunu-seller-heading strong {
+    display:block;
+    font-size:clamp(24px,4vw,36px);
+    line-height:1.3;
+    overflow-wrap:anywhere;
+}
+
+.sunu-seller-heading p {
+    max-width:680px;
+    color:#e2e8f0;
+    font-size:14px;
+    line-height:1.7;
+    margin:12px 0 0;
+}
+
+/* PANELS */
+
+.sunu-seller .page {
+    min-width:0;
+}
+
+.sunu-seller .page .panel,
+.sunu-seller .page .item,
+.sunu-seller .page .card {
+    min-width:0;
+    max-width:100%;
+    padding:clamp(16px,2.5vw,25px);
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:16px;
+    box-shadow:0 5px 18px rgba(15,23,42,.04);
+    overflow-wrap:anywhere;
+}
+
+.sunu-seller .page h1,
+.sunu-seller .page h2,
+.sunu-seller .page h3 {
+    color:#0f172a;
+    overflow-wrap:anywhere;
+}
+
+.sunu-seller .page p {
+    overflow-wrap:anywhere;
+}
+
+.sunu-seller .page .grid {
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(210px,100%),1fr));
+    gap:16px;
+    min-width:0;
+}
+
+/* DASHBOARD */
+
+.sunu-seller #dashboard .grid > * {
+    min-width:0;
+    border-top:3px solid #f97316;
+}
+
+.sunu-seller #dashboard .grid h3 {
+    font-size:15px;
+    color:#475569;
+}
+
+.sunu-seller #dashboard .grid strong {
+    font-size:clamp(20px,3vw,30px);
+    color:#0f172a;
+    overflow-wrap:anywhere;
+}
+
+.sunu-seller #sunushop-statistics {
+    min-width:0;
+    max-width:100%;
+    margin-top:25px;
+}
+
+/* SHOPS */
+
+.sunu-seller #shops img {
+    max-width:100%;
+    object-fit:contain;
+    border-radius:12px;
+}
+
+.sunu-seller #shops textarea {
+    min-height:110px;
+}
+
+/* PRODUCTS */
+
+.sunu-seller #products img {
+    max-width:100%;
+    border-radius:12px;
+    object-fit:contain;
+}
+
+.sunu-seller #products .item,
+.sunu-seller #products .card {
+    margin-bottom:14px;
+}
+
+.sunu-seller #products textarea {
+    min-height:110px;
+}
+
+/* FORMS */
+
+.sunu-seller .page form {
+    min-width:0;
+    max-width:100%;
+}
+
+.sunu-seller .page input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.sunu-seller .page select,
+.sunu-seller .page textarea {
+    max-width:100%;
+    min-width:0;
+    min-height:44px;
+    padding:11px 13px;
+    background:#f8fafc;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    color:#0f172a;
+    font:inherit;
+}
+
+.sunu-seller .page input:focus,
+.sunu-seller .page select:focus,
+.sunu-seller .page textarea:focus {
+    border-color:#c2410c;
+    outline:2px solid rgba(249,115,22,.2);
+    outline-offset:1px;
+}
+
+.sunu-seller .page label {
+    font-weight:650;
+    font-size:14px;
+    color:#334155;
+    overflow-wrap:anywhere;
+}
+
+.sunu-seller .page input[type="checkbox"],
+.sunu-seller .page input[type="radio"] {
+    accent-color:#c2410c;
+}
+
+.sunu-seller .page input[type="file"] {
+    border-style:dashed;
+}
+
+.sunu-seller .page button {
+    min-height:42px;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    border-radius:10px;
+    font-weight:650;
+}
+
+.sunu-seller .page button[type="submit"]:not(:disabled) {
+    background:#c2410c;
+    color:white;
+    border-color:#c2410c;
+}
+
+.sunu-seller .page button:disabled {
+    cursor:not-allowed;
+    opacity:.65;
+}
+
+/* ORDERS */
+
+.sunu-seller #orders .item,
+.sunu-seller #orders .panel {
+    margin-bottom:14px;
+}
+
+.sunu-seller #orders .actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+/* FINANCE */
+
+.sunu-seller #balance-list {
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(220px,100%),1fr));
+    gap:16px;
+    min-width:0;
+    margin-bottom:25px;
+}
+
+.sunu-seller #balance-list > * {
+    min-width:0;
+    padding:20px;
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:16px;
+    overflow-wrap:anywhere;
+}
+
+.sunu-seller #balance-list h3 {
+    font-size:15px;
+}
+
+.sunu-seller #balance-list strong {
+    font-size:clamp(20px,3vw,29px);
+    overflow-wrap:anywhere;
+}
+
+.sunu-seller #balance-list .sunu-finance-available {
+    border-left:4px solid #16a34a;
+    background:#f0fdf4;
+}
+
+.sunu-seller #balance-list .sunu-finance-upcoming {
+    border-left:4px solid #2563eb;
+    background:#eff6ff;
+}
+
+.sunu-seller #balance-list .sunu-finance-held {
+    border-left:4px solid #d97706;
+    background:#fffbeb;
+}
+
+.sunu-seller #withdrawal-form {
+    padding:22px;
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:16px;
+}
+
+.sunu-seller #withdrawal-list {
+    display:grid;
+    gap:12px;
+    min-width:0;
+    margin-top:20px;
+}
+
+.sunu-seller-finance-notice {
+    padding:18px;
+    margin:20px 0;
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    border-radius:14px;
+    color:#9a3412;
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* MESSAGING */
+
+.sunu-seller #messaging-panel {
+    min-width:0;
+    max-width:100%;
+}
+
+.sunu-seller #messaging-panel textarea {
+    min-height:85px;
+}
+
+.sunu-seller #messaging-panel img {
+    max-width:100%;
+    object-fit:contain;
+}
+
+/* NOTIFICATIONS */
+
+.sunu-seller #notification-items {
+    display:grid;
+    gap:12px;
+    min-width:0;
+}
+
+.sunu-seller #notification-items > * {
+    min-width:0;
+    padding:18px;
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:14px;
+    overflow-wrap:anywhere;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+    .sunu-seller .workspace {
+        grid-template-columns:minmax(0,1fr);
+        gap:15px;
+    }
+
+    .sunu-seller .workspace aside {
+        display:flex;
+        flex-wrap:wrap;
+        gap:6px;
+        padding:12px;
+    }
+
+    .sunu-seller .workspace aside h2,
+    .sunu-seller .workspace aside p {
+        flex-basis:100%;
+    }
+
+    .sunu-seller .workspace aside button[data-page] {
+        flex:1 1 135px;
+        width:auto;
+        margin:0;
+        text-align:center;
+        font-size:13px;
+    }
+
+    .sunu-seller-heading {
+        padding:22px;
+    }
+
+    .sunu-seller #balance-list {
+        grid-template-columns:
+            repeat(auto-fit,minmax(min(160px,100%),1fr));
+    }
+}
+
+@media(max-width:400px){
+
+    .sunu-seller .page .grid,
+    .sunu-seller #balance-list {
+        grid-template-columns:minmax(0,1fr);
+    }
+
+    .sunu-seller .page .panel,
+    .sunu-seller .page .item,
+    .sunu-seller .page .card {
+        padding:14px;
+    }
+
+    .sunu-seller > header {
+        padding:14px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    .sunu-seller * {
+        scroll-behavior:auto;
+    }
+}

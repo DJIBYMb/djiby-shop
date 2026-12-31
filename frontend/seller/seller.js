@@ -59,7 +59,11 @@ function bindForm(id,action){
 
         const form=event.currentTarget;
 
-        const submit=form.querySelector("button");
+        const submit=form.querySelector(
+            'button[type="submit"],button:not([type]),input[type="submit"]'
+        );
+
+        if(!submit || submit.disabled)return;
 
         submit.disabled=true;
 
@@ -497,58 +501,263 @@ async function loadProducts(){
 
 }
 
-bindForm("product-form",async body=>{
 
-    const category=body.category;
+const creationPhotos = [];
 
-    const payload={
+let creationInProgress = false;
 
-        shopId:Number(body.shopId),
+const creationPhotoInput =
+    document.getElementById("product-create-photos");
 
-        name:body.name,
+const creationPhotoPreview =
+    document.getElementById("product-photo-preview");
 
-        description:body.description,
+const creationPhotoStatus =
+    document.getElementById("product-photo-status");
 
-        currency:body.currency,
+const creationPhotoForm =
+    document.getElementById("product-form");
 
-        price:minorUnits(body.price,body.currency),
+function renderCreationPhotos(){
 
-        stock:Number(body.stock)
+    creationPhotoPreview.replaceChildren();
 
-    };
+    creationPhotos.forEach((entry,index)=>{
 
-    const result=await api.request("/api/products",{
-        method:"POST",body:payload
+        const card=document.createElement("div");
+
+        const image=document.createElement("img");
+
+        image.src=entry.url;
+        image.alt="Photo "+(index+1);
+        image.width=120;
+        image.height=120;
+
+        const remove=document.createElement("button");
+
+        remove.type="button";
+        remove.textContent="Retirer la photo";
+        remove.disabled=creationInProgress;
+
+        remove.addEventListener("click",()=>{
+
+            if(creationInProgress)return;
+
+            URL.revokeObjectURL(entry.url);
+
+            creationPhotos.splice(index,1);
+
+            renderCreationPhotos();
+
+        });
+
+        card.append(image,remove);
+
+        creationPhotoPreview.append(card);
+
     });
 
-    try{
+    creationPhotoStatus.textContent =
+        creationPhotos.length+" / 5 photos sélectionnées";
 
-        await api.request(
-            "/api/v2/products/"+result.id,{
+}
 
-                method:"PATCH",
+function clearCreationPhotos(){
 
-                body:{category}
+    for(const entry of creationPhotos){
 
-            }
-        );
-
-    }catch(error){
-
-        message(
-            "Produit créé, mais catégorie à compléter : "+
-            error.message
-        );
-
-        await loadProducts();
-
-        return;
+        URL.revokeObjectURL(entry.url);
 
     }
 
-    message("Produit créé et soumis à la modération.");
+    creationPhotos.length=0;
 
-    await loadProducts();
+    creationPhotoInput.value="";
+
+    renderCreationPhotos();
+
+}
+
+creationPhotoInput.addEventListener("change",()=>{
+
+    if(creationInProgress)return;
+
+    const selected=[...creationPhotoInput.files];
+
+    for(const file of selected){
+
+        if(creationPhotos.length>=5){
+
+            message("Maximum 5 photos.");
+
+            break;
+
+        }
+
+        if(!["image/jpeg","image/png","image/webp"]
+            .includes(file.type)){
+
+            message("Format de photo non autorisé.");
+
+            continue;
+
+        }
+
+        if(file.size===0 || file.size>5*1024*1024){
+
+            message("Photo vide ou supérieure à 5 Mo.");
+
+            continue;
+
+        }
+
+        creationPhotos.push({
+            file,
+            url:URL.createObjectURL(file)
+        });
+
+    }
+
+    creationPhotoInput.value="";
+
+    renderCreationPhotos();
+
+});
+
+async function uploadCreationPhotos(productId){
+
+    if(!creationPhotos.length)return;
+
+    const data=new FormData();
+
+    for(const entry of creationPhotos){
+
+        data.append("images",entry.file);
+
+    }
+
+    await api.request(
+        "/api/v2/products/"+productId+"/images",{
+            method:"POST",
+            body:data
+        }
+    );
+
+}
+
+
+bindForm("product-form",async body=>{
+
+    if(creationInProgress)return;
+
+    creationInProgress=true;
+
+    const submit=creationPhotoForm.querySelector(
+        'button:not([type="button"])'
+    );
+
+    if(submit)submit.disabled=true;
+
+    creationPhotoInput.disabled=true;
+
+    renderCreationPhotos();
+
+    let result=null;
+
+    try{
+
+        const payload={
+
+            shopId:Number(body.shopId),
+            name:body.name,
+            description:body.description,
+            currency:body.currency,
+            price:minorUnits(body.price,body.currency),
+            stock:Number(body.stock)
+
+        };
+
+        result=await api.request("/api/products",{
+            method:"POST",
+            body:payload
+        });
+
+        if(!Number.isSafeInteger(Number(result.id)) ||
+            Number(result.id)<=0){
+
+            throw new Error("Identifiant produit invalide.");
+
+        }
+
+        const warnings=[];
+
+        try{
+
+            await api.request(
+                "/api/v2/products/"+result.id,{
+                    method:"PATCH",
+                    body:{category:body.category}
+                }
+            );
+
+        }catch(error){
+
+            warnings.push("Catégorie à compléter.");
+
+        }
+
+        try{
+
+            await uploadCreationPhotos(result.id);
+
+        }catch(error){
+
+            warnings.push(
+                "Photos non confirmées. Vérifiez Mes produits " +
+                "avant de réessayer depuis la galerie du produit."
+            );
+
+        }
+
+        clearCreationPhotos();
+
+        if(warnings.length){
+
+            message(
+                "Produit créé. "+warnings.join(" ")
+            );
+
+        }else{
+
+            message(
+                "Produit créé et soumis à la modération."
+            );
+
+        }
+
+        try{
+
+            await loadProducts();
+
+        }catch(error){
+
+            message(
+                "Produit créé. Actualisez Mes produits."
+            );
+
+        }
+
+    }finally{
+
+        creationInProgress=false;
+
+        creationPhotoInput.disabled=false;
+
+        if(submit)submit.disabled=false;
+
+        renderCreationPhotos();
+
+    }
 
 });
 

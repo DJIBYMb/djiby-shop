@@ -250,7 +250,28 @@
                         min="0" max="100000" step="1" required>
                 </label>
 
-                <button>Enregistrer le produit</button>
+                <fieldset id="product-photo-section">
+
+        <legend>Photos du produit</legend>
+
+        <p>Ajoutez jusqu'à 5 photos de 5 Mo chacune.</p>
+
+        <label>Sélectionner les photos
+            <input id="product-create-photos"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple>
+        </label>
+
+        <div id="product-photo-preview"
+            aria-live="polite"></div>
+
+        <p id="product-photo-status"
+            role="status"></p>
+
+    </fieldset>
+
+    <button>Enregistrer le produit</button>
 
             </form>
 

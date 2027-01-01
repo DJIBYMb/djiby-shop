@@ -1,0 +1,209 @@
+/* SUNUSHOP CATALOG COMPACT 42A2 */
+
+.sunu-client .sunu-compact-card {
+    cursor: pointer;
+    gap: 5px !important;
+    padding: 10px !important;
+    justify-content: flex-start !important;
+}
+
+.sunu-client .sunu-compact-card .sunu-compact-hidden {
+    display: none !important;
+}
+
+.sunu-client .sunu-compact-card:focus-visible {
+    outline: 2px solid #087c62;
+    outline-offset: 3px;
+}
+
+.sunu-client .sunu-compact-card > h3 {
+    margin: 3px 0 0 !important;
+    font-weight: 600 !important;
+    overflow-wrap: anywhere;
+}
+
+.sunu-client .sunu-compact-card .sunu-catalog-price {
+    margin: 0 !important;
+    gap: 3px !important;
+}
+
+.sunu-client .sunu-compact-card .sunu-catalog-price small,
+.sunu-client .sunu-compact-card .sunu-catalog-condition,
+.sunu-client .sunu-compact-card .sunu-promo-countdown,
+.sunu-client .sunu-compact-card .sunu-catalog-badge,
+.sunu-client .sunu-compact-card .sunu-photo-counter,
+.sunu-client .sunu-compact-card .sunu-photo-prev,
+.sunu-client .sunu-compact-card .sunu-photo-next {
+    display: none !important;
+}
+
+body.sunu-client:not(.sunu-auth-active) header #search-form {
+    width: 88% !important;
+    max-width: 580px !important;
+    min-width: 0 !important;
+    margin: 6px auto !important;
+    box-sizing: border-box;
+}
+
+body.sunu-client #search-form input {
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+}
+
+body.sunu-client:has(#home:not([hidden])) header.header {
+    padding-bottom: 6px !important;
+    margin-bottom: 0 !important;
+    row-gap: 6px !important;
+}
+
+body.sunu-client:has(#home:not([hidden])) main {
+    padding-top: 6px !important;
+    margin-top: 0 !important;
+}
+
+body.sunu-client #home {
+    padding-top: 4px !important;
+    margin-top: 0 !important;
+}
+
+body.sunu-client #home > h2:first-of-type {
+    margin-top: 4px !important;
+    margin-bottom: 8px !important;
+}
+
+body.sunu-client #home > .categories {
+    margin-top: 0 !important;
+}
+
+body.sunu-client:has(#home:not([hidden])) #message:empty {
+    display: none !important;
+}
+
+@media(max-width:650px){
+
+    body.sunu-client:not(.sunu-auth-active) header #search-form {
+        width: 90% !important;
+        max-width: 400px !important;
+    }
+
+    .sunu-client .sunu-compact-card {
+        padding: 7px !important;
+        gap: 5px !important;
+    }
+
+    .sunu-client .sunu-compact-card > h3 {
+        font-size: 14px !important;
+    }
+
+    .sunu-client .sunu-compact-card .price,
+    .sunu-client .sunu-compact-card .sunu-catalog-final-price {
+        font-size: 18px !important;
+    }
+
+}
+/* SUNUSHOP COMPACT PRICE FINISH 42A3B */
+
+.sunu-client .sunu-compact-card > .sunu-catalog-price > p:not(.price),
+.sunu-client .sunu-compact-card > .sunu-catalog-price > small,
+.sunu-client .sunu-compact-card > .sunu-catalog-price > .sunu-catalog-badge {
+    display: none !important;
+}
+
+.sunu-client .sunu-compact-card > .sunu-catalog-price {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.sunu-client .sunu-compact-card > .sunu-catalog-price > .price,
+.sunu-client .sunu-compact-card > .sunu-catalog-price > .sunu-catalog-final-price {
+    font-weight: 800 !important;
+    color: #087c62 !important;
+}
+
+.sunu-client .sunu-compact-card > .sunu-catalog-price > del {
+    font-size: 12px !important;
+}
+
+/* SUNUSHOP MOBILE SEARCH 42A3D */
+
+@media(max-width:650px){
+
+    body.sunu-client:not(.sunu-auth-active) header.header #search-form {
+        width: 85vw !important;
+        max-width: 85vw !important;
+        min-width: 0 !important;
+        flex: 0 0 auto !important;
+        box-sizing: border-box !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+}
+/* SUNUSHOP FINISH DESIGN 42A5 */
+
+body.sunu-client #home-products,
+body.sunu-client #catalog-products,
+body.sunu-client #sunu-related-products {
+    align-items: stretch !important;
+}
+
+body.sunu-client .sunu-compact-card {
+    height: 100% !important;
+    box-sizing: border-box !important;
+    align-self: stretch !important;
+}
+
+body.sunu-client .sunu-compact-card > h3 {
+    min-height: 2.6em;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+body.sunu-client .sunu-compact-card > .sunu-catalog-price {
+    min-height: 46px;
+    margin-top: auto !important;
+    justify-content: flex-end !important;
+}
+
+body.sunu-client .sunu-compact-card > .sunu-catalog-price > .price {
+    margin-bottom: 0 !important;
+}
+
+@media(max-width:650px){
+
+    body.sunu-client #search-form button[type="submit"] {
+        width: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        flex: 0 0 44px !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 0 !important;
+    }
+
+    body.sunu-client #search-form button[type="submit"] .sunu-search-label-42 {
+        display: none !important;
+    }
+
+    body.sunu-client #search-form button[type="submit"] svg {
+        display: block !important;
+        width: 22px !important;
+        height: 22px !important;
+        flex-shrink: 0 !important;
+    }
+
+    body.sunu-client #search-form input {
+        width: 0 !important;
+        min-width: 0 !important;
+        flex: 1 1 0 !important;
+        font-size: 14px !important;
+    }
+
+}

@@ -534,6 +534,13 @@ app.get("/api/health",(req,res)=>{
     res.json({status:"ok",environment:"experimental",payments:"simulated"});
 });
 
+/* SUNUSHOP_DIRECT_HOME_41M6C4A1 */
+
+app.get("/",(req,res)=>{
+    res.setHeader("Cache-Control","no-store");
+    return res.redirect(302,"/client/");
+});
+
 app.use(express.static(path.join(__dirname,"frontend")));
 
 app.use((error,req,res,next)=>{

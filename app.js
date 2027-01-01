@@ -531,7 +531,18 @@ app.patch("/api/admin/products/:id",admin,route((req,res)=>{
 }));
 
 app.get("/api/health",(req,res)=>{
-    res.json({status:"ok",environment:"experimental",payments:"simulated"});
+    const isProductionHealth =
+        process.env.NODE_ENV === "production";
+
+    res.json({
+        status: "ok",
+        environment: isProductionHealth
+            ? "production"
+            : "experimental",
+        payments: isProductionHealth
+            ? "disabled"
+            : "simulated"
+    });
 });
 
 /* SUNUSHOP_DIRECT_HOME_41M6C4A1 */

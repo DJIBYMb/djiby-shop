@@ -874,3 +874,414 @@ function update(){
     }
 
 })();
+
+/* SUNUSHOP_ACCOUNT_COMPACT_44A */
+
+(function(){
+
+    "use strict";
+
+    function initialize(){
+
+        const account=document.getElementById("account");
+        const guest=document.getElementById("guest-account");
+        const profile=document.getElementById("profile-name");
+
+        if(!account || !guest || !profile) return;
+
+        const header=document.querySelector("header");
+
+        if(!header) return;
+
+        const name=document.createElement("div");
+
+        name.className="sunu-account-name-44";
+        name.hidden=true;
+
+        header.appendChild(name);
+
+        function normalize(value){
+
+            return String(value || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g,"")
+                .replace(/\s+/g," ")
+                .trim()
+                .toLowerCase();
+
+        }
+
+        function visible(element){
+
+            for(let node=element;node;node=node.parentElement){
+
+                if(node.hidden ||
+                   getComputedStyle(node).display==="none"){
+
+                    return false;
+
+                }
+
+            }
+
+            return true;
+
+        }
+
+        function update(){
+
+            const active=Boolean(
+                window.MarketplaceAPI &&
+                window.MarketplaceAPI.connected() &&
+                visible(account) &&
+                !visible(guest)
+            );
+
+            document.body.classList.toggle(
+                "sunu-account-compact-44",
+                active
+            );
+
+            const value=active
+                ? profile.textContent.trim()
+                : "";
+
+            if(name.textContent!==value){
+
+                name.textContent=value;
+
+            }
+
+            name.hidden=!active || !value;
+
+            if(!active) return;
+
+            const texts=new Set([
+                "espace client sunushop",
+                "mon espace sunushop",
+                "espace client sunushopmon espace sunushop",
+                "retrouvez vos informations personnelles, vos achats et les services de votre compte."
+            ]);
+
+            for(const element of account.querySelectorAll(
+                "h1,h2,h3,p,span,small,strong,div"
+            )){
+
+                if(texts.has(normalize(element.textContent))){
+
+                    element.classList.add(
+                        "sunu-account-intro-hidden-44"
+                    );
+
+                }
+
+            }
+
+            for(const element of document.querySelectorAll(
+                "[role='status'],[role='alert'],.notice,.message,.alert,p"
+            )){
+
+                element.classList.toggle(
+                    "sunu-login-success-hidden-44",
+                    /^connexion reussie[.!]?$/.test(
+                        normalize(element.textContent)
+                    )
+                );
+
+            }
+
+        }
+
+        let pending=false;
+
+        function schedule(){
+
+            if(pending) return;
+
+            pending=true;
+
+            requestAnimationFrame(()=>{
+
+                pending=false;
+                update();
+
+            });
+
+        }
+
+        const observer=new MutationObserver(schedule);
+
+        observer.observe(document.body,{
+
+            childList:true,
+            subtree:true,
+            characterData:true,
+            attributes:true,
+            attributeFilter:["hidden"]
+
+        });
+
+        window.addEventListener(
+            "marketplace:session-expired",
+            schedule
+        );
+
+        document.addEventListener("click",schedule);
+
+        update();
+
+    }
+
+    if(document.readyState==="loading"){
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialize,
+            {once:true}
+        );
+
+    }else{
+
+        initialize();
+
+    }
+
+})();
+
+/* SUNUSHOP_PROFILE_COMPACT_44C1 */
+
+(function(){
+
+    "use strict";
+
+    function initialize(){
+
+        const account=document.getElementById("account");
+        const profile=document.getElementById("profile-name");
+
+        const shortcuts=document.getElementById(
+            "sunu-account-shortcuts"
+        );
+
+        if(!account || !profile || !shortcuts) return;
+
+        const panel=profile.closest(".panel");
+
+        if(!panel || panel.contains(shortcuts)) return;
+
+        function normalize(value){
+
+            return String(value || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g,"")
+                .replace(/\s+/g," ")
+                .trim()
+                .toLowerCase();
+
+        }
+
+        const logout=[...panel.querySelectorAll("button")]
+            .find(button=>
+                normalize(button.textContent)==="deconnexion"
+            );
+
+        if(!logout) return;
+
+        panel.classList.add("sunu-profile-panel-44c1");
+
+        const actions=document.createElement("div");
+
+        actions.className="sunu-profile-actions-44c1";
+        actions.hidden=true;
+
+        const close=document.createElement("button");
+
+        close.type="button";
+        close.className="sunu-profile-close-44c1";
+        close.textContent="Fermer le profil";
+        close.hidden=true;
+
+        const compactLogout=document.createElement("button");
+
+        compactLogout.type="button";
+        compactLogout.className="sunu-compact-logout-44c1";
+
+        const svg=document.createElementNS(
+            "http://www.w3.org/2000/svg","svg"
+        );
+
+        svg.setAttribute("viewBox","0 0 24 24");
+        svg.setAttribute("fill","none");
+        svg.setAttribute("stroke","currentColor");
+        svg.setAttribute("stroke-width","1.7");
+        svg.setAttribute("stroke-linecap","round");
+        svg.setAttribute("stroke-linejoin","round");
+        svg.setAttribute("aria-hidden","true");
+
+        svg.classList.add("sunu-svg-icon");
+
+        svg.innerHTML='<path d="M10 3H3v18h7M9 12h13M17 7l5 5-5 5"/>';
+
+        compactLogout.appendChild(svg);
+
+        compactLogout.appendChild(
+            document.createTextNode("D\u00e9connexion")
+        );
+
+        compactLogout.addEventListener("click",()=>{
+
+            if(!logout.disabled){
+
+                logout.click();
+
+            }
+
+        });
+
+        actions.append(close,compactLogout);
+
+        shortcuts.insertAdjacentElement("afterend",actions);
+
+        let expanded=false;
+        let wasActive=false;
+
+        function active(){
+
+            return document.body.classList.contains(
+                "sunu-account-compact-44"
+            );
+
+        }
+
+        function render(){
+
+            const enabled=active();
+
+            if(!enabled || !wasActive){
+
+                expanded=false;
+
+            }
+
+            wasActive=enabled;
+
+            actions.hidden=!enabled;
+            close.hidden=!expanded;
+
+            compactLogout.disabled=logout.disabled;
+
+            panel.classList.toggle(
+                "sunu-profile-expanded-44c1",
+                enabled && expanded
+            );
+
+            for(const tile of shortcuts.querySelectorAll(
+                ".sunu-account-tile"
+            )){
+
+                if(normalize(tile.textContent)==="mon profil"){
+
+                    tile.setAttribute(
+                        "aria-expanded",
+                        String(enabled && expanded)
+                    );
+
+                }
+
+            }
+
+            for(const title of account.querySelectorAll("h1,h2")){
+
+                if(normalize(title.textContent)==="mon compte"){
+
+                    title.classList.add(
+                        "sunu-profile-title-hidden-44c1"
+                    );
+
+                }
+
+            }
+
+        }
+
+        close.addEventListener("click",()=>{
+
+            expanded=false;
+
+            render();
+
+            const tile=[...shortcuts.querySelectorAll(
+                ".sunu-account-tile"
+            )].find(element=>
+                normalize(element.textContent)==="mon profil"
+            );
+
+            if(tile) tile.focus();
+
+        });
+
+        shortcuts.addEventListener("click",event=>{
+
+            const tile=event.target.closest(
+                ".sunu-account-tile"
+            );
+
+            if(!tile || !active()) return;
+
+            if(normalize(tile.textContent)!=="mon profil") return;
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            expanded=!expanded;
+
+            render();
+
+            if(expanded){
+
+                panel.scrollIntoView({
+                    block:"nearest",
+                    behavior:"auto"
+                });
+
+            }
+
+        },true);
+
+        const observer=new MutationObserver(render);
+
+        observer.observe(document.body,{
+
+            attributes:true,
+            attributeFilter:["class"]
+
+        });
+
+        const logoutObserver=new MutationObserver(render);
+
+        logoutObserver.observe(logout,{
+
+            attributes:true,
+            attributeFilter:["disabled"]
+
+        });
+
+        render();
+
+    }
+
+    if(document.readyState==="loading"){
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialize,
+            {once:true}
+        );
+
+    }else{
+
+        initialize();
+
+    }
+
+})();

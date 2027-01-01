@@ -446,3 +446,340 @@
     }
 
 })();
+
+/* SUNUSHOP_CATALOG_HORIZONTAL_45A */
+
+(function(){
+
+    "use strict";
+
+    function initialize(){
+
+        const catalog=document.getElementById("catalog");
+
+        const filters=document.getElementById(
+            "sunu-catalog-filters"
+        );
+
+        if(!catalog || !filters) return;
+
+        if(filters.dataset.sunuHorizontal45==="1") return;
+
+        const search=document.getElementById(
+            "sunu-filter-search"
+        );
+
+        const count=document.getElementById(
+            "sunu-filter-count"
+        );
+
+        const controls=[
+            "sunu-filter-category",
+            "sunu-filter-currency",
+            "sunu-filter-sort",
+            "sunu-filter-stock",
+            "sunu-filter-promo",
+            "sunu-filter-reset"
+        ].map(id=>document.getElementById(id));
+
+        if(!search || !count || controls.some(el=>!el)) return;
+
+        const searchLabel=search.closest("label");
+
+        if(!searchLabel) return;
+
+        catalog.classList.add("sunu-catalog-compact-45");
+
+        filters.classList.add("sunu-filters-compact-45");
+
+        searchLabel.classList.add("sunu-filter-search-hidden-45");
+
+        const row=document.createElement("div");
+
+        row.className="sunu-filter-scroll-45";
+
+        row.setAttribute("role","region");
+
+        row.setAttribute("aria-label","Filtres du catalogue");
+
+        row.tabIndex=0;
+
+        filters.insertBefore(row,count);
+
+        controls.forEach(control=>{
+
+            const wrapper=control.closest("label") || control;
+
+            row.appendChild(wrapper);
+
+        });
+
+        row.addEventListener("wheel",event=>{
+
+            if(event.ctrlKey) return;
+
+            if(row.scrollWidth<=row.clientWidth) return;
+
+            if(Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
+
+            const before=row.scrollLeft;
+
+            const factor=event.deltaMode===1 ? 16 :
+                event.deltaMode===2 ? row.clientWidth : 1;
+
+            row.scrollLeft+=event.deltaY*factor;
+
+            if(row.scrollLeft!==before && event.cancelable){
+
+                event.preventDefault();
+
+            }
+
+        },{passive:false});
+
+        row.addEventListener("keydown",event=>{
+
+            if(event.target!==row) return;
+
+            if(event.key==="ArrowRight"){
+
+                event.preventDefault();
+
+                row.scrollBy({left:150,behavior:"smooth"});
+
+            }
+
+            if(event.key==="ArrowLeft"){
+
+                event.preventDefault();
+
+                row.scrollBy({left:-150,behavior:"smooth"});
+
+            }
+
+        });
+
+        row.addEventListener("focusin",event=>{
+
+            if(event.target===row) return;
+
+            const target=event.target.getBoundingClientRect();
+
+            const bounds=row.getBoundingClientRect();
+
+            if(target.right>bounds.right){
+
+                row.scrollLeft+=target.right-bounds.right+8;
+
+            }
+
+            if(target.left<bounds.left){
+
+                row.scrollLeft-=bounds.left-target.left+8;
+
+            }
+
+        });
+
+        filters.dataset.sunuHorizontal45="1";
+
+    }
+
+    if(document.readyState==="loading"){
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialize,
+            {once:true}
+        );
+
+    }else{
+
+        initialize();
+
+    }
+
+})();
+
+
+/* SUNUSHOP_SEARCH_SYNC_45C5C */
+
+(function(){
+
+    "use strict";
+
+    function initialize(){
+
+        const form=document.getElementById("search-form");
+
+        const main=document.getElementById("search");
+
+        const secondary=document.getElementById(
+            "sunu-filter-search"
+        );
+
+        const reset=document.getElementById(
+            "sunu-filter-reset"
+        );
+
+        if(!form || !main || !secondary || !reset){
+
+            return;
+
+        }
+
+        if(form.dataset.sunuSearchSync45==="1"){
+
+            return;
+
+        }
+
+        /* SUNUSHOP_SEARCH_COMPLETE_45C5F */
+
+        form.addEventListener("submit",event=>{
+
+            const catalog=document.getElementById("catalog");
+
+            const currency=document.getElementById(
+                "sunu-filter-currency"
+            );
+
+            if(!catalog || !currency){
+
+                secondary.value=main.value.trim();
+
+                return;
+
+            }
+
+            event.preventDefault();
+
+            event.stopImmediatePropagation();
+
+            secondary.value=main.value.trim();
+
+            for(const page of document.querySelectorAll(".page")){
+
+                page.hidden=page.id!=="catalog";
+
+            }
+
+            window.scrollTo(0,0);
+
+            currency.dispatchEvent(
+                new Event("change",{bubbles:true})
+            );
+
+        },true);
+
+        reset.addEventListener("click",()=>{
+
+            main.value="";
+
+            secondary.value="";
+
+        },true);
+
+        form.dataset.sunuSearchSync45="1";
+
+    }
+
+    if(document.readyState==="loading"){
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialize,
+            {once:true}
+        );
+
+    }else{
+
+        initialize();
+
+    }
+
+})();
+
+
+/* SUNUSHOP_CATEGORY_SYNC_45C6E */
+
+(function(){
+
+    "use strict";
+
+    function initialize(){
+
+        const home=document.getElementById("home");
+        const catalog=document.getElementById("catalog");
+        const main=document.getElementById("search");
+        const secondary=document.getElementById("sunu-filter-search");
+        const category=document.getElementById("sunu-filter-category");
+
+        if(!home || !catalog || !main || !secondary || !category){
+            return;
+        }
+
+        if(home.dataset.sunuCategorySync45==="1"){
+            return;
+        }
+
+        document.addEventListener("click",event=>{
+
+            const target=event.target.closest("#home [data-category]");
+
+            if(!target || !home.contains(target) || home.hidden){
+                return;
+            }
+
+            const selected=target.dataset.category || "";
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            main.value="";
+            secondary.value="";
+
+            if(selected && !Array.from(category.options).some(
+                option=>option.value===selected
+            )){
+
+                const option=document.createElement("option");
+
+                option.value=selected;
+                option.textContent=target.textContent.trim() || selected;
+
+                category.append(option);
+
+            }
+
+            category.value=selected;
+
+            for(const page of document.querySelectorAll(".page")){
+                page.hidden=page.id!=="catalog";
+            }
+
+            window.scrollTo(0,0);
+
+            category.dispatchEvent(
+                new Event("change",{bubbles:true})
+            );
+
+        },true);
+
+        home.dataset.sunuCategorySync45="1";
+
+    }
+
+    if(document.readyState==="loading"){
+
+        document.addEventListener(
+            "DOMContentLoaded",initialize,{once:true}
+        );
+
+    }else{
+
+        initialize();
+
+    }
+
+})();

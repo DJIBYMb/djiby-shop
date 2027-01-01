@@ -207,3 +207,94 @@ body.sunu-client .sunu-compact-card > .sunu-catalog-price > .price {
     }
 
 }
+
+/* SUNUSHOP CATEGORY BAR 43A */
+
+body.sunu-client #home .sunu-home-title-hidden-43 {
+    display: none !important;
+}
+
+body.sunu-client #home .sunu-category-scroll-43 {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+
+    gap: 8px !important;
+    padding: 5px 2px !important;
+    margin: 0 0 8px !important;
+
+    box-sizing: border-box !important;
+
+    scrollbar-width: none !important;
+    -ms-overflow-style: none;
+
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: auto;
+}
+
+body.sunu-client #home .sunu-category-scroll-43::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+body.sunu-client #home .sunu-category-scroll-43 > * {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+body.sunu-client #home .sunu-category-scroll-43 button,
+body.sunu-client #home .sunu-category-scroll-43 a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 40px !important;
+    padding: 8px 14px !important;
+    border-radius: 22px !important;
+}
+
+body.sunu-client #home .sunu-category-scroll-43:focus-visible {
+    outline: 2px solid #087c62;
+    outline-offset: 2px;
+}
+
+body.sunu-client #home-products {
+    margin-top: 4px !important;
+    padding-top: 0 !important;
+}
+
+body.sunu-client #home {
+    padding-top: 2px !important;
+}
+
+body.sunu-client:has(#home:not([hidden])) main {
+    padding-top: 3px !important;
+}
+
+@media(max-width:650px){
+
+    body.sunu-client #home .sunu-category-scroll-43 {
+        gap: 6px !important;
+        margin-bottom: 6px !important;
+    }
+
+    body.sunu-client #home .sunu-category-scroll-43 button,
+    body.sunu-client #home .sunu-category-scroll-43 a {
+        font-size: 13px !important;
+        padding: 8px 12px !important;
+    }
+
+}

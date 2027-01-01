@@ -241,6 +241,10 @@ db.exec(`
 
 require("./database/migrate-v2")(db);
 
+/* SUNUSHOP_AUTH_MIGRATION_BEFORE_COOKIE_41M6F2 */
+
+require("./authentication/database/migrate-auth")(db);
+
 /* SUNUSHOP_CLIENT_SESSION_41M6B */
 
 app.use(

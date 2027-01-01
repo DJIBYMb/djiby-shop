@@ -221,44 +221,134 @@
 
         },{once:true});
 
-        const source=String(
-            product.image_url || ""
+        const gallery=node("div",undefined,"sunu-card-gallery");
+
+        gallery.append(placeholder);
+
+        image.loading="lazy";
+        image.decoding="async";
+
+        let photos=[];
+        let position=0;
+
+        const counter=node(
+            "span","","sunu-photo-counter"
         );
 
-        if(/^\/api\/v2\/images\/[0-9]+$/.test(source)){
+        counter.setAttribute("aria-live","polite");
 
-            image.src=source;
-
-        }else{
-
-            request(
-                "/api/v2/products/"+
-                product.id+"/images"
-            ).then(images=>{
-
-                if(!Array.isArray(images)) return;
-
-                const first=images.find(item=>
-                    /^\/api\/v2\/images\/[0-9]+$/
-                        .test(String(item.url))
-                );
-
-                if(first){
-
-                    image.src=first.url;
-                }
-
-            }).catch(()=>{});
+        function validPhoto(url){
+            return typeof url==="string" &&
+                /^\/api\/v2\/images\/[0-9]+$/.test(url);
         }
 
+        function displayPhoto(){
+
+            if(!photos.length) return;
+
+            image.hidden=false;
+            placeholder.hidden=true;
+
+            image.src=photos[position];
+
+            counter.textContent=
+                (position+1)+" / "+photos.length;
+
+        }
+
+        function control(label,className,step){
+
+            const button=node("button",label,className);
+
+            button.type="button";
+
+            button.setAttribute(
+                "aria-label",
+                step<0 ? "Photo precedente" : "Photo suivante"
+            );
+
+            button.addEventListener("click",event=>{
+
+                event.stopPropagation();
+
+                position=
+                    (position+step+photos.length)%photos.length;
+
+                displayPhoto();
+
+            });
+
+            return button;
+        }
+
+        image.addEventListener("error",()=>{
+
+            image.hidden=true;
+            placeholder.hidden=false;
+            placeholder.textContent="Photo indisponible";
+
+        });
+
+        image.addEventListener("load",()=>{
+
+            image.hidden=false;
+            placeholder.hidden=true;
+
+        });
+
+        image.hidden=true;
+
+        gallery.append(image,counter);
+
+        counter.hidden=true;
+
+        request(
+            "/api/v2/products/"+product.id+"/images"
+        ).then(images=>{
+
+            if(!Array.isArray(images)) return;
+
+            photos=[...new Set(
+                images.map(item=>item?.url)
+                    .filter(validPhoto)
+            )].slice(0,5);
+
+            if(!photos.length) return;
+
+            counter.hidden=false;
+
+            if(photos.length>1){
+
+                gallery.append(
+                    control("‹","sunu-photo-prev",-1),
+                    control("›","sunu-photo-next",1)
+                );
+
+            }
+
+            displayPhoto();
+
+        }).catch(()=>{
+
+            if(validPhoto(product.image_url)){
+
+                photos=[product.image_url];
+                displayPhoto();
+
+            }else{
+
+                placeholder.textContent=
+                    "Photos indisponibles";
+
+            }
+
+        });
+
         card.append(
-            placeholder,
-            image,
-            node(
-                "h3",
-                product.name || "Produit"
-            )
+            gallery,
+            node("h3",product.name || "Produit")
         );
+
 
         const offer=product.promotion;
 
@@ -329,13 +419,17 @@
 
         const link=node(
             "a",
-            "Retrouver dans le catalogue",
+            "Voir le produit",
             "shop-button"
         );
 
-        link.href="/client/";
+        link.href="/client/?product="+encodeURIComponent(product.id);
 
         card.append(link);
+
+        if(typeof window.sunuAttachProductRating==="function"){
+            window.sunuAttachProductRating(card,product);
+        }
 
         return card;
     }
@@ -553,7 +647,7 @@
 
             $("shop-status").textContent=
                 "Impossible de charger le catalogue. "+
-                "Verifiez que le serveur local fonctionne.";
+                "Veuillez reessayer dans quelques instants.";
         }
     }
 

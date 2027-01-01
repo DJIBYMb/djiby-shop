@@ -1,3 +1,4 @@
+/* SUNUSHOP_PROMOTION_SAFE_40Q2B */
 
 "use strict";
 
@@ -77,6 +78,8 @@ window.createSunuCatalogPrice=function(product){
         const valid=
             offer &&
             offer.endsAt>now &&
+            Number.isSafeInteger(current.price) &&
+            current.price>0 &&
             Number.isSafeInteger(offer.finalPrice) &&
             offer.finalPrice>0 &&
             offer.finalPrice<current.price;
@@ -100,7 +103,7 @@ window.createSunuCatalogPrice=function(product){
                 ),
                 el(
                     "p",
-                    "Economisez "+money(offer.saving)
+                    "Economisez "+money(current.price-offer.finalPrice)
                 ),
                 el(
                     "small",

@@ -160,6 +160,7 @@
     }
 
     async function openProduct(product){
+        loadRelatedProducts(product);
 
         const version=++opening;
 
@@ -170,9 +171,71 @@
         $("detail-shop").textContent=
             "Vendeur : "+(product.shop_name || "SunuShop");
 
-        $("detail-price").textContent=money(
-            product.price,product.currency
+        /* SUNUSHOP_DETAIL_PRICE_40I */
+
+        const priceContainer=$("detail-price");
+
+        priceContainer.replaceChildren();
+
+        const originalPrice=Number(product.price);
+        const promotion=product.promotion;
+        const finalPrice=Number(promotion?.finalPrice);
+
+        const activePromotion=Boolean(
+            promotion &&
+            Number.isFinite(originalPrice) &&
+            originalPrice>0 &&
+            Number.isFinite(finalPrice) &&
+            finalPrice>=0 &&
+            finalPrice<originalPrice &&
+            Number(promotion.endsAt)>Date.now()/1000
         );
+
+        if(activePromotion){
+
+            const previous=document.createElement("del");
+
+            previous.className="sunu-detail-old-price";
+            previous.textContent=money(
+                originalPrice,product.currency
+            );
+
+            const current=document.createElement("span");
+
+            current.className="sunu-detail-current-price";
+            current.textContent=money(
+                finalPrice,product.currency
+            );
+
+            const discount=document.createElement("span");
+
+            discount.className="sunu-detail-discount";
+
+            const percent=Math.floor(
+                (originalPrice-finalPrice)/originalPrice*100
+            );
+
+            discount.textContent=percent>0
+                ? "-"+percent+"%"
+                : "Promotion";
+
+            const conditions=document.createElement("small");
+
+            conditions.className="sunu-detail-price-note";
+            conditions.textContent=
+                "Conditions confirmees dans le panier.";
+
+            priceContainer.append(
+                previous,current,discount,conditions
+            );
+
+        }else{
+
+            priceContainer.textContent=money(
+                product.price,product.currency
+            );
+
+        }
 
         $("detail-stock").textContent=
             product.stock>0
@@ -231,7 +294,7 @@
 
     }
 
-    
+
     const contactSeller=document.createElement("button");
 
     contactSeller.type="button";
@@ -413,6 +476,170 @@
         $("zoomed-product-image").removeAttribute("src");
 
     });
+
+    /* SUNUSHOP_DIRECT_PRODUCT_40H */
+
+    async function openRequestedProduct(){
+
+        const requested=new URLSearchParams(
+            window.location.search
+        ).get("product");
+
+        if(requested===null) return;
+
+        if(!/^[1-9][0-9]*$/.test(requested) ||
+           !Number.isSafeInteger(Number(requested))){
+
+            message("Identifiant de produit invalide.");
+            return;
+
+        }
+
+        try{
+
+            const rows=await api.request("/api/v2/search");
+
+            if(!Array.isArray(rows)){
+                throw new Error("Catalogue indisponible.");
+            }
+
+            const selected=rows.find(product=>
+                String(product.id)===requested
+            );
+
+            if(!selected){
+
+                message(
+                    "Ce produit est actuellement indisponible."
+                );
+
+                return;
+
+            }
+
+            await openProduct(selected);
+
+        }catch(error){
+
+            message(error.message);
+
+        }
+
+    }
+
+    if(document.readyState==="loading"){
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            openRequestedProduct,
+            {once:true}
+        );
+
+    }else{
+
+        openRequestedProduct();
+
+    }
+
+
+    /* SUNUSHOP_RELATED_PRODUCTS_40J */
+
+    let relatedVersion=0;
+
+    async function loadRelatedProducts(product){
+
+        const version=++relatedVersion;
+
+        const detail=$("product-detail");
+
+        if(!detail) return;
+
+        let section=$("sunu-related-section");
+
+        if(!section){
+
+            section=document.createElement("section");
+            section.id="sunu-related-section";
+            section.hidden=true;
+
+            const title=document.createElement("h2");
+
+            title.textContent="Vous aimerez aussi";
+
+            const grid=document.createElement("div");
+
+            grid.id="sunu-related-products";
+            grid.className="products";
+
+            section.append(title,grid);
+            detail.append(section);
+
+        }
+
+        const grid=$("sunu-related-products");
+
+        section.hidden=true;
+        grid.replaceChildren();
+
+        try{
+
+            const rows=await api.request("/api/v2/search");
+
+            if(version!==relatedVersion) return;
+
+            if(!Array.isArray(rows)) return;
+
+            if(!currentProduct ||
+               String(currentProduct.id)!==String(product.id)){
+                return;
+            }
+
+            const candidates=rows.filter(item=>
+
+                String(item.id)!==String(product.id) &&
+                Number(item.stock)>0
+
+            );
+
+            function score(item){
+
+                let points=0;
+
+                if(product.category &&
+                   item.category===product.category){
+                    points+=10;
+                }
+
+                if(product.shop_id &&
+                   String(item.shop_id)===String(product.shop_id)){
+                    points+=5;
+                }
+
+                return points;
+            }
+
+            const related=candidates
+                .filter(item=>score(item)>0)
+                .sort((a,b)=>score(b)-score(a))
+                .slice(0,8);
+
+            for(const item of related){
+
+                grid.append(productCard(item));
+
+            }
+
+            section.hidden=related.length===0;
+
+        }catch(error){
+
+            if(version===relatedVersion){
+                section.hidden=true;
+            }
+
+        }
+
+    }
 
     const originalProductCard=productCard;
 

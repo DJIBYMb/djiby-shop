@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="/sunushop-final/responsive.css">
     <link rel="stylesheet" href="/sunushop-final/final-design.css">
 <link rel="stylesheet" href="/stripe-finance.css">
+<link rel="stylesheet" href="/client/professional-catalog.css">
+<script src="/client/professional-reviews.js"></script>
 </head>
 <body class="sunu-client sunu-unified">
 
@@ -131,7 +133,60 @@
 
     <section id="catalog" class="page" hidden>
         <h1>Catalogue</h1>
-        <div id="catalog-products" class="products"></div>
+        <div id="sunu-catalog-filters">
+
+    <label>
+        Rechercher
+        <input id="sunu-filter-search"
+               type="search"
+               placeholder="Nom du produit">
+    </label>
+
+    <label>
+        Catégorie
+        <select id="sunu-filter-category">
+            <option value="">Toutes les catégories</option>
+        </select>
+    </label>
+
+    <label>
+        Devise
+        <select id="sunu-filter-currency">
+            <option value="">Toutes les devises</option>
+            <option value="XOF">FCFA</option>
+            <option value="EUR">EUR</option>
+        </select>
+    </label>
+
+    <label>
+        Trier par
+        <select id="sunu-filter-sort">
+            <option value="default">Catalogue</option>
+            <option value="new">Derniers produits ajoutés</option>
+            <option value="asc">Prix croissant</option>
+            <option value="desc">Prix décroissant</option>
+            <option value="name">Nom A-Z</option>
+        </select>
+    </label>
+
+    <label class="sunu-filter-check">
+        <input id="sunu-filter-stock" type="checkbox">
+        En stock uniquement
+    </label>
+
+    <label class="sunu-filter-check">
+        <input id="sunu-filter-promo" type="checkbox">
+        Promotions uniquement
+    </label>
+
+    <button id="sunu-filter-reset" type="button">
+        Réinitialiser
+    </button>
+
+    <p id="sunu-filter-count" aria-live="polite"></p>
+
+</div>
+<div id="catalog-products" class="products"></div>
     </section>
 
     <section id="favorites" class="page" hidden>
@@ -599,15 +654,12 @@
 
 </main>
 
-<footer>
-    <strong>SUNUSHOP MARKETPLACE</strong>
-    <p>Version expérimentale — paiements simulés.</p>
-</footer>
+
 
 <script src="delivery.js" defer></script>
 <script src="/commercial-workspace.js" defer></script>
 <script src="commercial.js" defer></script>
-<footer class="mp-legal-footer"><a href="/legal/">Conditions et confidentialite</a></footer>
+
 <link rel="stylesheet" href="/claims-panel.css">
 <script src="/claims-panel.js" defer></script>
 <script src="claims-workspace.js" defer></script>
@@ -653,15 +705,16 @@
     </div>
 
     <div class="sunu-footer-notice">
-        SunuShop Marketplace -
-        Version expérimentale.
-        Paiements simulés.
+        SunuShop Marketplace &mdash;
+        Les paiements en ligne sont temporairement indisponibles.
     </div>
 
 </footer>
 
 <!-- SUNUSHOP_FINAL_C1 -->
-<script src="stripe-finance.js" defer></script>
+<!-- SUNUSHOP_PUBLIC_CLEAN_40Q6 : Stripe inactive -->
+<script src="/client/professional-filters.js" defer></script>
+<script src="/client/professional-navigation.js" defer></script>
 </body>
 </html>
 <!-- SUNUSHOP_CLAIMS_26F -->

@@ -148,35 +148,104 @@ function productCard(product){
 
     const card=element("article",undefined,"card");
 
-    const imageBox=element(
-        "div","SunuShop","placeholder"
-    );
+    const imageBox=element("div",undefined,"sunu-card-gallery");
+    const placeholder=element("div","Aucune photo","placeholder");
 
+    imageBox.append(placeholder);
     card.append(imageBox);
 
     api.request("/api/v2/products/"+product.id+"/images")
         .then(images=>{
 
-            if(!Array.isArray(images) || !images.length){
-                return;
-            }
+            if(!Array.isArray(images)) return;
 
-            const url=images[0].url;
+            const photos=images.filter(image=>
+                typeof image.url==="string" &&
+                /^\/api\/v2\/images\/[0-9]+$/.test(image.url)
+            ).slice(0,5);
 
-            if(!/^\/api\/v2\/images\/[0-9]+$/.test(url)){
-                return;
-            }
+            if(!photos.length) return;
+
+            let index=0;
 
             const image=element("img");
-
-            image.src=url;
             image.alt=product.name;
             image.loading="lazy";
+            image.decoding="async";
             image.className="product-image";
 
-            imageBox.replaceWith(image);
+            const counter=element(
+                "span","","sunu-photo-counter"
+            );
 
-        }).catch(()=>{});
+            counter.setAttribute("aria-live","polite");
+
+            function display(){
+
+                image.src=photos[index].url;
+
+                counter.textContent=
+                    (index+1)+" / "+photos.length;
+
+            }
+
+            image.addEventListener("error",()=>{
+
+                imageBox.replaceChildren(
+                    element("div","Photo indisponible","placeholder")
+                );
+
+            });
+
+            imageBox.replaceChildren(image,counter);
+
+            if(photos.length>1){
+
+                const previous=button("‹",()=>{
+
+                    index=(index-1+photos.length)%photos.length;
+                    display();
+
+                });
+
+                const next=button("›",()=>{
+
+                    index=(index+1)%photos.length;
+                    display();
+
+                });
+
+                previous.className="sunu-photo-prev";
+                next.className="sunu-photo-next";
+
+                previous.setAttribute(
+                    "aria-label","Photo precedente"
+                );
+
+                next.setAttribute(
+                    "aria-label","Photo suivante"
+                );
+
+                for(const control of [previous,next]){
+
+                    control.addEventListener("click",event=>{
+                        event.stopPropagation();
+                    });
+
+                }
+
+                imageBox.append(previous,next);
+
+            }
+
+            display();
+
+        }).catch(()=>{
+
+            placeholder.textContent="Photos indisponibles";
+
+        });
+
 
     card.append(
 
@@ -238,7 +307,23 @@ function productCard(product){
 
     }));
 
-    return card;
+    if(typeof window.sunuAttachProductRating==="function"){
+            window.sunuAttachProductRating(card,product);
+        }
+
+        for(const child of card.children){
+
+            if(child.tagName==="P" &&
+               product.description &&
+               child.textContent===String(product.description)){
+
+                child.classList.add("sunu-card-description");
+
+            }
+
+        }
+
+        return card;
 
 }
 

@@ -9,6 +9,61 @@
 
     let products=[];
 
+    /* SUNUSHOP_SHOP_ICONS_41K */
+
+    function shopIcon(control,name){
+
+        const drawings={
+            home:'<path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/>',
+            shops:'<path d="M3 9 5 3h14l2 6M3 9h18v4H3zM5 13v8h14v-8M10 21v-5h4v5"/>',
+            account:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+            eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+            previous:'<path d="m15 5-7 7 7 7"/>',
+            next:'<path d="m9 5 7 7-7 7"/>'
+        };
+
+        if(control.querySelector("svg")) return;
+
+        const svg=document.createElementNS(
+            "http://www.w3.org/2000/svg","svg"
+        );
+
+        for(const [key,value] of Object.entries({
+            viewBox:"0 0 24 24",
+            fill:"none",
+            stroke:"currentColor",
+            "stroke-width":"1.7",
+            "stroke-linecap":"round",
+            "stroke-linejoin":"round",
+            "aria-hidden":"true"
+        })){
+            svg.setAttribute(key,value);
+        }
+
+        svg.innerHTML=drawings[name] || drawings.shops;
+
+        control.prepend(svg);
+        control.classList.add("sunu-shop-icon-control");
+    }
+
+    for(const link of document.querySelectorAll(
+        ".shop-header nav a,.back-link"
+    )){
+
+        const href=link.getAttribute("href");
+
+        shopIcon(link,
+            link.classList.contains("back-link")
+                ? "previous"
+                : href==="/client/"
+                    ? "home"
+                    : href.includes("account")
+                        ? "account"
+                        : "shops"
+        );
+    }
+
+
     function node(tag,text,className){
 
         const element=document.createElement(tag);
@@ -158,6 +213,7 @@
             );
 
             link.href=shopLink(shop.id);
+            shopIcon(link,"shops");
 
             card.append(
                 logo,
@@ -259,6 +315,8 @@
         function control(label,className,step){
 
             const button=node("button",label,className);
+            button.textContent="";
+            shopIcon(button,step<0?"previous":"next");
 
             button.type="button";
 
@@ -424,6 +482,7 @@
         );
 
         link.href="/client/?product="+encodeURIComponent(product.id);
+        shopIcon(link,"eye");
 
         card.append(link);
 
@@ -652,5 +711,201 @@
     }
 
     initialize();
+
+})();
+
+
+/* SUNUSHOP_TEXTES_41M2 */
+
+(function(){
+
+    "use strict";
+
+    function correctText(){
+
+        const walker=document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT
+        );
+
+        const nodes=[];
+
+        while(walker.nextNode()){
+            nodes.push(walker.currentNode);
+        }
+
+        for(const node of nodes){
+
+            if(!node.parentElement ||
+               node.parentElement.closest(
+                   "script,style,textarea"
+               )) continue;
+
+            const original=node.nodeValue;
+
+            let value=original;
+
+            value=value.replace(
+                /(\d+)\s+produit\(s\)/g,
+                (_,number)=>
+                    number+" produit"+
+                    (Number(number)>1?"s":"")
+            );
+
+            value=value.replace(
+                /Retrait non propose actuellement/g,
+                "Retrait non proposé actuellement"
+            );
+
+            value=value.replace(
+                /Version exp[ée]rimentale\.\s*Paiements simul[ée]s\./g,
+                "SunuShop Marketplace — Les paiements en ligne sont temporairement indisponibles."
+            );
+
+            if(value!==original){
+                node.nodeValue=value;
+            }
+        }
+    }
+
+    function initialize(){
+
+        let scheduled=false;
+
+        const update=()=>{
+
+            if(scheduled) return;
+
+            scheduled=true;
+
+            requestAnimationFrame(()=>{
+
+                scheduled=false;
+                correctText();
+            });
+        };
+
+        correctText();
+
+        new MutationObserver(update).observe(
+            document.body,{
+                childList:true,
+                subtree:true,
+                characterData:true
+            }
+        );
+    }
+
+    if(document.readyState==="loading"){
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialize,
+            {once:true}
+        );
+
+    }else{
+
+        initialize();
+    }
+
+})();
+
+
+/* SUNUSHOP_BOUTIQUES_41M5 */
+
+(function(){
+
+    "use strict";
+
+    function initialize(){
+
+        const nav=document.querySelector(
+            ".shop-header nav"
+        );
+
+        if(nav){
+
+            nav.classList.add(
+                "sunu-navigation-permanent"
+            );
+
+            document.body.classList.add(
+                "sunu-fixed-navigation-body"
+            );
+
+            for(const link of nav.querySelectorAll("a")){
+
+                const label=link.textContent.trim();
+
+                if(label==="Boutiques"){
+
+                    link.setAttribute(
+                        "aria-current",
+                        "page"
+                    );
+
+                    link.classList.add(
+                        "sunu-bottom-selected"
+                    );
+                }
+            }
+        }
+
+        const footer=document.querySelector("footer");
+
+        if(footer){
+
+            for(const paragraph of footer.querySelectorAll("p")){
+
+                const text=paragraph.textContent.trim();
+
+                if(text.startsWith(
+                    "SunuShop Marketplace"
+                ) &&
+                   text.includes(
+                       "Les paiements en ligne sont temporairement indisponibles"
+                   )){
+
+                    paragraph.textContent=
+                        "Les paiements en ligne sont temporairement indisponibles.";
+                }
+            }
+        }
+
+        /* Compacter le bandeau du vendeur
+           sans toucher aux informations commerciales. */
+
+        for(const title of document.querySelectorAll("h1")){
+
+            const parent=title.parentElement;
+
+            if(!parent) continue;
+
+            const content=parent.textContent;
+
+            if(content.includes("BOUTIQUE SUNUSHOP") ||
+               content.includes("Boutique SunuShop") ||
+               content.includes("Explorez nos boutiques")){
+
+                parent.classList.add(
+                    "sunu-compact-shop-heading"
+                );
+            }
+        }
+    }
+
+    if(document.readyState==="loading"){
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialize,
+            {once:true}
+        );
+
+    }else{
+
+        initialize();
+    }
 
 })();

@@ -109,7 +109,7 @@ async function showPage(name){
 
     const protectedPages=[
         "favorites","cart","orders",
-        "notifications","security","seller","messaging"
+        "notifications","security","seller","messaging","account-promotions"
     ];
 
     if(protectedPages.includes(name) && !api.connected()){
@@ -130,9 +130,13 @@ async function showPage(name){
 
     if(name==="home"){
         await loadProducts("home-products");
-        await loadCurrentPromotions();
     }
     if(name==="catalog") await loadProducts("catalog-products");
+    if(name==="account-promotions"){
+        await loadCurrentPromotions();
+        $("sunu-promotion-empty").hidden =
+            !$("current-promotions").hidden;
+    }
     if(name==="favorites") await loadFavorites();
     if(name==="cart") { await loadCart(); await loadDeliveryPanel(); }
     if(name==="orders") { await loadOrders(); await loadClientShipments(); }
@@ -632,17 +636,24 @@ async function loadNotifications(){
 
 async function loadAccount(){
 
+    $("connected-account").hidden=true;
     $("guest-account").hidden=api.connected();
-    $("connected-account").hidden=!api.connected();
 
     if(!api.connected()) return;
 
     const profile=await api.request("/api/auth/me");
 
+    if(!api.connected()) return;
+
+    $("connected-account").hidden=false;
+    $("guest-account").hidden=true;
+
     $("profile-name").textContent=
         profile.firstName+" "+profile.lastName;
 
     $("profile-email").textContent=profile.email;
+
+    window.sunuAccountCounters?.refresh();
 
 }
 
@@ -687,7 +698,7 @@ form("login-form",async body=>{
 
     }
 
-    api.setToken(result.token);
+    api.acceptLogin(result);
 
     await loadAccount();
 
@@ -704,7 +715,7 @@ form("mfa-login-form",async body=>{
         method:"POST",body
     });
 
-    api.setToken(result.token);
+    api.acceptLogin(result);
 
     challenge=null;
 
@@ -745,6 +756,7 @@ function clearSession(){
 
 
     api.clearToken();
+    window.sunuAccountCounters?.reset();
 
     challenge=null;
     checkoutKey=null;
@@ -1007,7 +1019,13 @@ window.addEventListener("session-expired",()=>{
 
 });
 
-showPage("home").catch(error=>message(error.message));
+const initialAccountPage=
+    new URLSearchParams(location.search).get("page")==="account";
+
+api.restoreSession()
+    .catch(()=>false)
+    .then(()=>showPage(initialAccountPage?"account":"home"))
+    .catch(error=>message(error.message));
 /* SUNUSHOP_CLAIMS_26F */
 
 /* SUNUSHOP_PROMOTIONS_27F2 */

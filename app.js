@@ -241,6 +241,13 @@ db.exec(`
 
 require("./database/migrate-v2")(db);
 
+/* SUNUSHOP_CLIENT_SESSION_41M6B */
+
+app.use(
+    require("./authentication/middleware/client-cookie-session")
+        .createClientCookieSession(db,productionConfig.production)
+);
+
 const integration=require("./integration")
     .installIntegration(app,db,{mailer:require("./mail-production").selectProductionMailer()});
 

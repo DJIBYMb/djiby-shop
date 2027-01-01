@@ -109,7 +109,7 @@ async function showPage(name){
 
     const protectedPages=[
         "favorites","cart","orders",
-        "notifications","security","seller","messaging"
+        "notifications","security","seller","messaging","account-promotions"
     ];
 
     if(protectedPages.includes(name) && !api.connected()){
@@ -130,9 +130,13 @@ async function showPage(name){
 
     if(name==="home"){
         await loadProducts("home-products");
-        await loadCurrentPromotions();
     }
     if(name==="catalog") await loadProducts("catalog-products");
+    if(name==="account-promotions"){
+        await loadCurrentPromotions();
+        $("sunu-promotion-empty").hidden =
+            !$("current-promotions").hidden;
+    }
     if(name==="favorites") await loadFavorites();
     if(name==="cart") { await loadCart(); await loadDeliveryPanel(); }
     if(name==="orders") { await loadOrders(); await loadClientShipments(); }
@@ -632,119 +636,35 @@ async function loadNotifications(){
 
 async function loadAccount(){
 
+    $("connected-account").hidden=true;
     $("guest-account").hidden=api.connected();
-    $("connected-account").hidden=!api.connected();
 
     if(!api.connected()) return;
 
     const profile=await api.request("/api/auth/me");
+
+    if(!api.connected()) return;
+
+    $("connected-account").hidden=false;
+    $("guest-account").hidden=true;
 
     $("profile-name").textContent=
         profile.firstName+" "+profile.lastName;
 
     $("profile-email").textContent=profile.email;
 
-}
-
-form("register-form",async body=>{
-
-    await api.request("/api/auth/register",{
-        method:"POST",body
-    });
-
-    message(
-        "Demande enregistrée. Vérification e-mail nécessaire. "+
-        "La messagerie est actuellement simulée."
-    );
-
-});
-
-form("login-form",async body=>{
-
-    body.deviceName="Navigateur web";
-
-    const result=await api.request("/api/auth/login",{
-        method:"POST",body
-    });
-
-    if(result.verificationRequired){
-
-        message("Vérifiez votre adresse e-mail.");
-
-        return;
-
-    }
-
-    if(result.mfaRequired){
-
-        challenge=result.challenge;
-
-        $("mfa-login-form").hidden=false;
-
-        message("Saisissez votre code de sécurité.");
-
-        return;
-
-    }
-
-    api.setToken(result.token);
-
-    await loadAccount();
-
-    message("Connexion réussie.");
-
-});
-
-form("mfa-login-form",async body=>{
-
-    body.challenge=challenge;
-    body.deviceName="Navigateur web";
-
-    const result=await api.request("/api/auth/mfa/login",{
-        method:"POST",body
-    });
-
-    api.setToken(result.token);
-
-    challenge=null;
-
-    $("mfa-login-form").hidden=true;
-
-    await loadAccount();
-
-    message("Connexion sécurisée réussie.");
-
-});
-
-for(const [id,path,text] of [
-
-    ["verify-form","email/verify","Adresse e-mail vérifiée."],
-
-    ["resend-form","email/resend","Demande enregistrée."],
-
-    ["forgot-form","password/forgot","Demande enregistrée."],
-
-    ["reset-form","password/reset","Mot de passe modifié."]
-
-]){
-
-    form(id,async body=>{
-
-        await api.request("/api/auth/"+path,{
-            method:"POST",body
-        });
-
-        message(text);
-
-    });
+    window.sunuAccountCounters?.refresh();
 
 }
+
+/* SUNUSHOP_AUTH_JOURNEY_41N2 */
 
 function clearSession(){
     window.djibyCommercial?.close();
 
 
     api.clearToken();
+    window.sunuAccountCounters?.reset();
 
     challenge=null;
     checkoutKey=null;
@@ -1007,7 +927,13 @@ window.addEventListener("session-expired",()=>{
 
 });
 
-showPage("home").catch(error=>message(error.message));
+const initialAccountPage=
+    new URLSearchParams(location.search).get("page")==="account";
+
+api.restoreSession()
+    .catch(()=>false)
+    .then(()=>showPage(initialAccountPage?"account":"home"))
+    .catch(error=>message(error.message));
 /* SUNUSHOP_CLAIMS_26F */
 
 /* SUNUSHOP_PROMOTIONS_27F2 */

@@ -842,3 +842,556 @@
     background-color: #e8f5ee !important;
     border-radius: 9px;
 }
+
+/* SUNUSHOP_ACCOUNT_41C */
+
+.sunu-svg-icon {
+    width:22px;
+    height:22px;
+    flex-shrink:0;
+    vertical-align:middle;
+    pointer-events:none;
+}
+
+.sunu-client .sunu-icon-button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+}
+
+.sunu-client header nav .sunu-icon-button {
+    flex-direction:column;
+    gap:4px;
+    font-size:12px;
+    min-height:58px;
+}
+
+.sunu-client header nav .sunu-svg-icon {
+    width:25px;
+    height:25px;
+}
+
+.sunu-client #sunu-account-shortcuts {
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.sunu-client #sunu-account-shortcuts[hidden],
+.sunu-client header nav [hidden],
+.sunu-client .page[hidden] {
+    display:none !important;
+}
+
+.sunu-account-group {
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:16px;
+    padding:18px;
+    min-width:0;
+}
+
+.sunu-account-group h2 {
+    font-size:17px;
+    margin:0 0 14px;
+}
+
+.sunu-account-icon-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+}
+
+.sunu-client .sunu-account-tile {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    min-width:0;
+    min-height:112px;
+    padding:14px 8px;
+    background:#fff !important;
+    color:#14532d !important;
+    border:1px solid #dce7df !important;
+    border-radius:14px !important;
+    box-shadow:none !important;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    font-size:13px;
+}
+
+.sunu-client .sunu-account-tile .sunu-svg-icon {
+    width:34px;
+    height:34px;
+}
+
+.sunu-client .sunu-account-tile:hover {
+    background:#f0fdf4 !important;
+    border-color:#16a34a !important;
+}
+
+.sunu-client .sunu-icon-button:focus-visible {
+    outline:3px solid #16a34a;
+    outline-offset:3px;
+}
+
+.sunu-client .sunu-photo-prev,
+.sunu-client .sunu-photo-next {
+    font-size:0 !important;
+}
+
+@media(max-width:600px){
+
+    .sunu-account-icon-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:8px;
+    }
+
+    .sunu-account-group {
+        padding:12px;
+    }
+
+    .sunu-client .sunu-account-tile {
+        min-height:100px;
+        font-size:12px;
+    }
+
+    .sunu-client .sunu-account-tile .sunu-svg-icon {
+        width:30px;
+        height:30px;
+    }
+}
+
+/* SUNUSHOP_COUNTERS_41K */
+
+.sunu-account-tile{
+    position:relative;
+}
+
+.sunu-account-counter{
+    position:absolute;
+    top:7px;
+    right:7px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:22px;
+    height:22px;
+    padding:0 6px;
+    border-radius:20px;
+    background:#dc2626;
+    color:#fff;
+    font-size:11px;
+    font-weight:800;
+    line-height:1;
+    border:2px solid #fff;
+    box-sizing:border-box;
+}
+
+.sunu-account-counter[hidden]{
+    display:none !important;
+}
+
+.sunu-account-back{
+    display:inline-flex !important;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:10px 15px;
+    margin:0 0 16px;
+    border:1px solid #d5e7db;
+    border-radius:10px;
+    background:#fff;
+    color:#087443;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.sunu-shop-icon-control{
+    display:inline-flex !important;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+.sunu-shop-icon-control svg{
+    width:20px;
+    height:20px;
+    flex-shrink:0;
+    pointer-events:none;
+}
+
+.sunu-card-gallery button.sunu-shop-icon-control svg{
+    width:18px;
+    height:18px;
+}
+
+
+/* =========================================
+   SUNUSHOP_FINAL_41M2
+   ========================================= */
+
+:root{
+    --sunu-final-green:#087d65;
+    --sunu-final-dark-green:#065b48;
+    --sunu-final-navy:#111827;
+    --sunu-final-background:#f6f8fa;
+    --sunu-final-navigation-height:84px;
+}
+
+.sunu-legacy-shortcut-hidden{
+    display:none!important;
+}
+
+/* Espace reserve a la navigation inferieure */
+
+body:has(.sunu-bottom-navigation),
+body:has(.shop-header nav){
+    padding-bottom:calc(
+        var(--sunu-final-navigation-height)
+        + env(safe-area-inset-bottom,0px)
+    )!important;
+}
+
+/* Navigation client et boutiques */
+
+body .sunu-bottom-navigation,
+body .shop-header nav{
+    position:fixed!important;
+    top:auto!important;
+    right:0!important;
+    bottom:0!important;
+    left:0!important;
+
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+
+    box-sizing:border-box!important;
+
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:center!important;
+
+    gap:10px!important;
+
+    padding:8px 16px calc(
+        8px + env(safe-area-inset-bottom,0px)
+    )!important;
+
+    background:#fff!important;
+    border:0!important;
+    border-top:1px solid #dfe6e9!important;
+    border-radius:0!important;
+
+    box-shadow:0 -4px 20px rgba(17,24,39,.08);
+
+    z-index:1000!important;
+}
+
+/* Boutons dessines */
+
+body .sunu-bottom-navigation > button,
+body .shop-header nav > a{
+
+    flex:1 1 0!important;
+
+    width:auto!important;
+    min-width:0!important;
+    max-width:180px!important;
+    min-height:62px!important;
+
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+
+    gap:5px!important;
+    padding:7px 5px!important;
+
+    box-sizing:border-box!important;
+
+    color:var(--sunu-final-navy)!important;
+    background:transparent!important;
+
+    border:0!important;
+    border-radius:12px!important;
+
+    text-align:center!important;
+    text-decoration:none!important;
+
+    font-size:12px!important;
+    font-weight:700!important;
+
+    box-shadow:none!important;
+}
+
+body .sunu-bottom-navigation svg,
+body .shop-header nav svg{
+
+    width:24px!important;
+    height:24px!important;
+    flex-shrink:0!important;
+}
+
+body .sunu-bottom-navigation > .active,
+body .sunu-bottom-navigation > .sunu-navigation-current,
+body .sunu-bottom-navigation > [aria-current="page"],
+body .shop-header nav > [aria-current="page"]{
+
+    color:var(--sunu-final-green)!important;
+    background:#e7f4ef!important;
+}
+
+body .sunu-bottom-navigation > button:focus-visible,
+body .shop-header nav > a:focus-visible{
+
+    outline:2px solid var(--sunu-final-green)!important;
+    outline-offset:2px;
+}
+
+/* Couleurs des boutiques */
+
+body .shop-button,
+body .back-link{
+
+    background:var(--sunu-final-green)!important;
+    color:#fff!important;
+    border-color:var(--sunu-final-green)!important;
+}
+
+body .shop-button:hover,
+body .back-link:hover{
+
+    background:var(--sunu-final-dark-green)!important;
+}
+
+/* Bandeaux compacts */
+
+body #sunu-account-shortcuts .sunu-account-hero,
+body .sunu-account-hero,
+body .shop-hero,
+body .directory-hero,
+body .shop-banner,
+body .shop-directory-hero{
+
+    min-height:0!important;
+    padding:24px 28px!important;
+    margin-bottom:18px!important;
+}
+
+body .sunu-account-hero h1,
+body .sunu-account-hero h2,
+body .shop-hero h1,
+body .directory-hero h1,
+body .shop-banner h1,
+body .shop-directory-hero h1{
+
+    font-size:clamp(23px,3vw,34px)!important;
+    line-height:1.2!important;
+    margin:8px 0!important;
+}
+
+/* Pied de page */
+
+body:has(.shop-header) footer{
+
+    padding:24px 20px!important;
+}
+
+body:has(.shop-header) footer p{
+
+    margin:10px 0!important;
+    line-height:1.6!important;
+}
+
+/* Adaptation mobile */
+
+@media(max-width:600px){
+
+    :root{
+        --sunu-final-navigation-height:80px;
+    }
+
+    body .sunu-bottom-navigation,
+    body .shop-header nav{
+
+        gap:5px!important;
+        padding-left:8px!important;
+        padding-right:8px!important;
+    }
+
+    body .sunu-bottom-navigation > button,
+    body .shop-header nav > a{
+
+        max-width:none!important;
+        min-height:60px!important;
+        font-size:11px!important;
+    }
+
+    body .sunu-account-hero,
+    body .shop-hero,
+    body .directory-hero,
+    body .shop-banner,
+    body .shop-directory-hero{
+
+        padding:16px!important;
+        min-height:0!important;
+        margin-bottom:14px!important;
+    }
+
+    body .sunu-account-hero h1,
+    body .sunu-account-hero h2,
+    body .shop-hero h1,
+    body .directory-hero h1,
+    body .shop-banner h1,
+    body .shop-directory-hero h1{
+
+        font-size:23px!important;
+        line-height:1.2!important;
+    }
+}
+
+
+/* =========================================
+   SUNUSHOP_FINITIONS_41M5
+   ========================================= */
+
+.sunu-empty-legacy-bar{
+    display:none!important;
+    height:0!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+}
+
+/* Navigation permanente */
+
+body .sunu-navigation-permanent,
+body .sunu-bottom-navigation,
+body .shop-header nav{
+
+    position:fixed!important;
+
+    top:auto!important;
+    bottom:0!important;
+    left:0!important;
+    right:0!important;
+
+    width:100%!important;
+    max-width:none!important;
+
+    margin:0!important;
+
+    visibility:visible!important;
+    opacity:1!important;
+
+    display:flex!important;
+
+    transform:none!important;
+
+    background:#fff!important;
+
+    z-index:1000!important;
+
+    border-top:1px solid #dfe6e9!important;
+
+    box-shadow:0 -4px 18px rgba(17,24,39,.08);
+}
+
+/* Aucun contenu inaccessible en bas */
+
+body.sunu-fixed-navigation-body,
+body:has(.sunu-bottom-navigation),
+body:has(.shop-header nav){
+
+    padding-bottom:calc(
+        88px + env(safe-area-inset-bottom,0px)
+    )!important;
+}
+
+html{
+    scroll-padding-bottom:100px;
+}
+
+body .page button,
+body .page a,
+body #shop-products button,
+body #shop-products a{
+
+    scroll-margin-bottom:100px;
+}
+
+/* Bouton selectionne */
+
+body .sunu-bottom-navigation
+    > .sunu-bottom-selected,
+
+body .shop-header nav
+    > .sunu-bottom-selected{
+
+    color:#087d65!important;
+    background:#e7f4ef!important;
+}
+
+/* Bandeaux compacts */
+
+body .sunu-compact-shop-heading,
+body .shop-hero,
+body .shop-banner,
+body .directory-hero{
+
+    min-height:0!important;
+
+    padding:18px 22px!important;
+}
+
+body .sunu-compact-shop-heading h1{
+
+    margin:6px 0!important;
+
+    font-size:clamp(23px,3vw,32px)!important;
+    line-height:1.2!important;
+}
+
+body .sunu-compact-shop-heading p{
+
+    margin:8px 0!important;
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+    body.sunu-fixed-navigation-body,
+    body:has(.sunu-bottom-navigation),
+    body:has(.shop-header nav){
+
+        padding-bottom:calc(
+            84px + env(safe-area-inset-bottom,0px)
+        )!important;
+    }
+
+    body .sunu-navigation-permanent{
+
+        padding-top:7px!important;
+
+        padding-bottom:calc(
+            7px + env(safe-area-inset-bottom,0px)
+        )!important;
+    }
+
+    body .sunu-compact-shop-heading,
+    body .shop-hero,
+    body .shop-banner,
+    body .directory-hero{
+
+        padding:14px 16px!important;
+    }
+}

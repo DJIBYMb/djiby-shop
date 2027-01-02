@@ -4,7 +4,11 @@ window.SellerAPI=(()=>{
 
     let token=null;
 
+    /* SUNUSHOP_SESSION_GUARD_G7B4 */
+    let sessionVersion=0;
+
     async function request(path,options={}){
+        const requestSessionVersion=sessionVersion;
 
         const headers={Accept:"application/json"};
 
@@ -37,9 +41,12 @@ window.SellerAPI=(()=>{
 
         if(!response.ok){
 
-            if(response.status===401 && token){
+            if(response.status===401 &&
+               token &&
+               requestSessionVersion===sessionVersion){
 
                 token=null;
+                sessionVersion++;
 
                 window.dispatchEvent(
                     new Event("seller-session-expired")
@@ -164,10 +171,17 @@ window.SellerAPI=(()=>{
             }
 
             token=value;
+            sessionVersion++;
 
         },
 
-        clear(){token=null;window.sunuMessaging?.clear();},
+        clear(){
+            token=null;
+            sessionVersion++;
+            window.sunuMessaging?.clear();
+        },
+
+        sessionVersion(){return sessionVersion;},
 
         connected(){return token!==null;}
 

@@ -353,7 +353,21 @@ function renderProducts(container,products){
 
 }
 
+/* SUNUSHOP_STABLE_PRODUCTS_G10 */
+
+const sunuProductSnapshotsG10=new WeakMap();
+const sunuProductRequestsG10=new WeakMap();
+
 async function loadProducts(id,q="",category=""){
+
+    const container=$(id);
+
+    if(!container) return;
+
+    const requestVersion=
+        (sunuProductRequestsG10.get(container)||0)+1;
+
+    sunuProductRequestsG10.set(container,requestVersion);
 
     const params=new URLSearchParams({q,category});
 
@@ -361,8 +375,29 @@ async function loadProducts(id,q="",category=""){
         "/api/v2/search?"+params
     );
 
-    renderProducts($(id),products);
+    if(sunuProductRequestsG10.get(container)!==requestVersion){
+        return;
+    }
 
+    const snapshot=JSON.stringify(products);
+
+    const previous=sunuProductSnapshotsG10.get(container);
+
+    if(previous &&
+       previous.snapshot===snapshot &&
+       previous.nodes.length===container.childNodes.length &&
+       previous.nodes.every(
+           (node,index)=>node===container.childNodes[index]
+       )){
+        return;
+    }
+
+    renderProducts(container,products);
+
+    sunuProductSnapshotsG10.set(container,{
+        snapshot,
+        nodes:Array.from(container.childNodes)
+    });
 }
 
 async function loadCurrentPromotions(){

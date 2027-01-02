@@ -481,7 +481,23 @@
             "shop-button"
         );
 
-        link.href="/client/?product="+encodeURIComponent(product.id);
+        /* SUNUSHOP_SHOP_RETURN_G10 */
+
+        const productUrl=new URL("/client/",location.origin);
+
+        productUrl.searchParams.set(
+            "product",String(product.id)
+        );
+
+        const shopId=new URLSearchParams(
+            location.search
+        ).get("shop");
+
+        if(shopId && shopId.length<=200){
+            productUrl.searchParams.set("fromShop",shopId);
+        }
+
+        link.href=productUrl.pathname+productUrl.search;
         shopIcon(link,"eye");
 
         card.append(link);

@@ -669,3 +669,151 @@ body.sunu-client #orders .sunu-order-review-g9 p {
 }
 
 /* FIN SUNUSHOP_ORDER_REVIEWS_G9 */
+
+
+/* SUNUSHOP_HARMONISATION_G10 */
+
+body.sunu-client #home-products,
+body.sunu-client #catalog-products,
+body.sunu-client #sunu-related-products {
+    gap:4px !important;
+    row-gap:4px !important;
+    column-gap:4px !important;
+    padding:0 !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    width:100% !important;
+    align-items:start !important;
+}
+
+body.sunu-client :is(#home-products,#catalog-products,#sunu-related-products) .sunu-compact-card {
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:flex-start !important;
+    gap:2px !important;
+    padding:3px !important;
+    min-height:0 !important;
+    height:auto !important;
+    margin:0 !important;
+    box-sizing:border-box !important;
+}
+
+body.sunu-client :is(#home-products,#catalog-products,#sunu-related-products) .sunu-compact-card > .sunu-card-gallery {
+    margin:0 !important;
+    padding:0 !important;
+    width:100% !important;
+    flex-shrink:0 !important;
+}
+
+body.sunu-client :is(#home-products,#catalog-products,#sunu-related-products) .sunu-compact-card > h3 {
+    margin:0 !important;
+    padding:0 2px !important;
+    min-height:0 !important;
+    height:auto !important;
+    font-size:13px !important;
+    line-height:1.25 !important;
+}
+
+body.sunu-client :is(#home-products,#catalog-products,#sunu-related-products) .sunu-compact-card > .sunu-catalog-price {
+    margin:0 !important;
+    padding:0 2px !important;
+    min-height:0 !important;
+    height:auto !important;
+    gap:2px !important;
+    justify-content:flex-start !important;
+}
+
+body.sunu-client :is(#home-products,#catalog-products,#sunu-related-products) .sunu-compact-card .price,
+body.sunu-client :is(#home-products,#catalog-products,#sunu-related-products) .sunu-compact-card .sunu-catalog-final-price {
+    font-size:13px !important;
+    line-height:1.2 !important;
+    margin:0 !important;
+}
+
+body.sunu-client :is(#home-products,#catalog-products,#sunu-related-products) .sunu-compact-card del {
+    font-size:11px !important;
+    margin:0 !important;
+}
+
+body.sunu-client:has(#catalog:not([hidden])) main {
+    padding-left:4px !important;
+    padding-right:4px !important;
+}
+
+body.sunu-client #catalog {
+    padding-left:0 !important;
+    padding-right:0 !important;
+}
+
+@media(max-width:650px){
+    body.sunu-client #home-products,
+    body.sunu-client #catalog-products,
+    body.sunu-client #sunu-related-products {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    }
+}
+
+/* FIN SUNUSHOP_HARMONISATION_G10 */
+
+
+/* SUNUSHOP_DETAIL_NAVIGATION_G10 */
+
+body.sunu-client:has(#product-detail:not([hidden])) header.header > .brand,
+body.sunu-client:has(#product-detail:not([hidden])) header.header > #search-form {
+    display:none !important;
+}
+
+body.sunu-client:has(#product-detail:not([hidden])) header.header {
+    min-height:0 !important;
+    height:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    border:0 !important;
+    box-shadow:none !important;
+}
+
+body.sunu-client:has(#product-detail:not([hidden])) main {
+    padding-top:4px !important;
+}
+
+body.sunu-client #sunu-product-back-g10 {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:44px !important;
+    height:44px !important;
+    min-height:44px !important;
+    padding:8px !important;
+    margin:0 0 4px !important;
+    background:transparent !important;
+    color:inherit !important;
+    border:0 !important;
+    box-shadow:none !important;
+    border-radius:8px !important;
+}
+
+body.sunu-client #sunu-product-back-g10 svg {
+    width:24px !important;
+    height:24px !important;
+}
+
+body.sunu-client #sunu-product-back-g10:focus-visible {
+    outline:2px solid currentColor;
+    outline-offset:2px;
+}
+
+body.sunu-client :is(
+    #home-products,
+    #catalog-products,
+    #sunu-related-products
+) .sunu-compact-card,
+body.sunu-client :is(
+    #home-products,
+    #catalog-products,
+    #sunu-related-products
+) .sunu-card-gallery img {
+    animation:none !important;
+    transition:none !important;
+}
+
+/* FIN SUNUSHOP_DETAIL_NAVIGATION_G10 */

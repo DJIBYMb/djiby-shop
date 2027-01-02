@@ -384,3 +384,169 @@ footer a {
         padding:10px;
     }
 }
+
+
+/* SUNUSHOP_BOUTIQUES_COMPACT_G10 */
+
+.product-card {
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:flex-start !important;
+    padding:3px !important;
+    margin:0 !important;
+    gap:2px !important;
+    min-height:0 !important;
+    height:auto !important;
+    box-sizing:border-box !important;
+}
+
+.product-card > .sunu-card-gallery {
+    margin:0 !important;
+    padding:0 !important;
+    width:100% !important;
+    flex-shrink:0 !important;
+}
+
+.product-card > h3 {
+    margin:0 !important;
+    padding:0 2px !important;
+    min-height:0 !important;
+    height:auto !important;
+    font-size:13px !important;
+    line-height:1.25 !important;
+}
+
+.product-card .price,
+.product-card .product-price,
+.product-card .sunu-catalog-final-price {
+    margin:0 !important;
+    padding:0 2px !important;
+    min-height:0 !important;
+    font-size:13px !important;
+    line-height:1.2 !important;
+}
+
+.product-card .sunu-catalog-price {
+    margin:0 !important;
+    min-height:0 !important;
+    gap:2px !important;
+    justify-content:flex-start !important;
+}
+
+.product-card del {
+    font-size:11px !important;
+}
+
+div:has(> .product-card) {
+    gap:4px !important;
+    align-items:start !important;
+}
+
+@media(max-width:650px){
+    div:has(> .product-card) {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    }
+}
+
+/* FIN SUNUSHOP_BOUTIQUES_COMPACT_G10 */
+
+
+/* SUNUSHOP_SHOP_PRIORITY_G10_E5B */
+
+html body.sunu-unified main #shop-view #shop-products {
+    gap:4px !important;
+    row-gap:4px !important;
+    column-gap:4px !important;
+    padding:0 !important;
+    margin:0 !important;
+    align-items:start !important;
+    width:100% !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card {
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:flex-start !important;
+    align-content:start !important;
+    gap:2px !important;
+    padding:3px !important;
+    margin:0 !important;
+    height:auto !important;
+    min-height:0 !important;
+    min-width:0 !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card > .sunu-card-gallery {
+    margin:0 !important;
+    padding:0 !important;
+    width:100% !important;
+    flex-shrink:0 !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card > h3 {
+    margin:0 !important;
+    padding:0 2px !important;
+    font-size:13px !important;
+    line-height:1.25 !important;
+    min-height:0 !important;
+    height:auto !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card > p.price {
+    margin:0 !important;
+    padding:0 2px !important;
+    font-size:13px !important;
+    line-height:1.2 !important;
+    min-height:0 !important;
+    height:auto !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card > .sunu-card-rating {
+    order:3 !important;
+    margin:0 !important;
+    padding:0 2px !important;
+    min-height:0 !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card > .sunu-card-gallery {
+    order:0 !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card > h3 {
+    order:1 !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card > .price,
+html body.sunu-unified main #shop-view #shop-products > article.product-card > .old-price {
+    order:2 !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card > .promotion-badge,
+html body.sunu-unified main #shop-view #shop-products > article.product-card > .available,
+html body.sunu-unified main #shop-view #shop-products > article.product-card > .unavailable,
+html body.sunu-unified main #shop-view #shop-products > article.product-card > small {
+    order:3 !important;
+    margin:0 !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card > .shop-button {
+    order:4 !important;
+    margin:2px 0 0 !important;
+}
+
+html body.sunu-unified main #shop-view #shop-products > article.product-card > del {
+    font-size:11px !important;
+    margin:0 !important;
+    padding:0 2px !important;
+}
+
+@media(max-width:650px){
+
+    html body.sunu-unified main #shop-view #shop-products {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+        gap:4px !important;
+    }
+
+}
+
+/* FIN SUNUSHOP_SHOP_PRIORITY_G10_E5B */

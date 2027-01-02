@@ -159,7 +159,92 @@
 
     }
 
+    /* SUNUSHOP_PRODUCT_NAVIGATION_G10 */
+
+    const productHistory=[];
+    let returningToProduct=false;
+    let productBackBusy=false;
+
+    function visibleProductPage(){
+        return document.querySelector(".page:not([hidden])");
+    }
+
+    $("sunu-product-back-g10").addEventListener("click",async()=>{
+        if(productBackBusy) return;
+
+        productBackBusy=true;
+
+        try{
+            const previous=productHistory.pop();
+
+            /* SUNUSHOP_SHOP_BACK_G10 */
+
+            if(previous?.shopId){
+                const destination=new URL(
+                    "/client/shop.html",location.origin
+                );
+
+                destination.searchParams.set(
+                    "shop",previous.shopId
+                );
+
+                location.assign(
+                    destination.pathname+destination.search
+                );
+
+                return;
+            }
+
+            if(previous?.page==="product-detail" && previous.product){
+                returningToProduct=true;
+
+                try{
+                    await openProduct(previous.product);
+                }finally{
+                    returningToProduct=false;
+                }
+            }else{
+                const target=previous?.page || "catalog";
+
+                await showPage(
+                    document.getElementById(target)
+                        ? target : "catalog"
+                );
+            }
+
+            requestAnimationFrame(()=>{
+                window.scrollTo(0,previous?.scroll || 0);
+            });
+
+        }catch(error){
+            message(error.message);
+        }finally{
+            productBackBusy=false;
+        }
+    });
+
     async function openProduct(product){
+        if(!returningToProduct){
+            const visible=visibleProductPage();
+
+            if(visible?.id!=="product-detail"){
+                productHistory.length=0;
+            }
+
+            if(visible){
+                productHistory.push({
+                    page:visible.id,
+                    product:visible.id==="product-detail"
+                        ? currentProduct : null,
+                    scroll:window.scrollY
+                });
+
+                if(productHistory.length>30){
+                    productHistory.shift();
+                }
+            }
+        }
+
         loadRelatedProducts(product);
 
         const version=++opening;
@@ -484,6 +569,24 @@
             }
 
             await openProduct(selected);
+
+            const sourceShop=new URLSearchParams(
+                location.search
+            ).get("fromShop");
+
+            if(sourceShop &&
+               sourceShop.length<=200 &&
+               String(selected.shop_id)===sourceShop &&
+               currentProduct===selected &&
+               !$("product-detail").hidden){
+
+                productHistory.length=0;
+
+                productHistory.push({
+                    shopId:sourceShop,
+                    scroll:0
+                });
+            }
 
         }catch(error){
 

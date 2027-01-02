@@ -754,13 +754,18 @@ module.exports = function installV2(ctx) {
 
     }));
 
-    app.get("/api/v2/orders",auth,(req,res)=>{
+    /* SUNUSHOP_REVIEW_PREFILL_G9 */ app.get("/api/v2/orders",auth,(req,res)=>{
 
         res.json(db.prepare(`
-            SELECT i.*,o.currency,o.created_at,p.name
+            SELECT i.*,o.currency,o.created_at,p.name,
+                   r.rating AS review_rating,
+                   r.comment AS review_comment
             FROM marketplace_order_items i
             JOIN marketplace_orders o ON o.id=i.order_id
             JOIN marketplace_products p ON p.id=i.product_id
+            LEFT JOIN marketplace_reviews r
+                ON r.user_id=o.user_id
+                AND r.product_id=i.product_id
             WHERE o.user_id=?
             ORDER BY i.id DESC
         `).all(req.user.id));

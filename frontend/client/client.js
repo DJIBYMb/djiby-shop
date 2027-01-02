@@ -548,6 +548,10 @@ async function loadOrders(){
 
     }
 
+    /* SUNUSHOP_UNIQUE_REVIEW_G9 */
+
+    const reviewProducts=new Set();
+
     for(const row of rows){
 
         const item=element("article",undefined,"item");
@@ -594,6 +598,160 @@ async function loadOrders(){
             }));
 
         }
+
+
+        /* SUNUSHOP_ORDER_REVIEWS_G9 */
+
+        if(
+            row.fulfillment==="delivered" &&
+            Number.isSafeInteger(Number(row.product_id)) &&
+            Number(row.product_id)>0 &&
+            !reviewProducts.has(Number(row.product_id))
+        ){
+
+            reviewProducts.add(Number(row.product_id));
+
+            const reviewBox=element("div");
+            reviewBox.className="sunu-order-review-g9";
+            reviewBox.hidden=true;
+
+            const rating=document.createElement("select");
+            rating.setAttribute("aria-label","Votre note");
+
+            for(let n=5;n>=1;n--){
+                const option=document.createElement("option");
+                option.value=String(n);
+                option.textContent=n+" / 5";
+                rating.append(option);
+            }
+
+            const comment=document.createElement("textarea");
+            comment.maxLength=1000;
+            comment.rows=3;
+            comment.placeholder="Votre commentaire";
+            comment.setAttribute("aria-label","Votre commentaire");
+
+            const status=element("p");
+            status.setAttribute("role","status");
+
+            /* SUNUSHOP_REVIEW_PREFILL_G9 */
+
+            let savedRating=
+                Number.isInteger(Number(row.review_rating)) &&
+                Number(row.review_rating)>=1 &&
+                Number(row.review_rating)<=5
+                    ? Number(row.review_rating)
+                    : null;
+
+            let savedComment=
+                typeof row.review_comment==="string"
+                    ? row.review_comment
+                    : "";
+
+            rating.value=String(savedRating || 5);
+            comment.value=savedComment;
+
+            let reviewBusy=false;
+
+            const toggle=button(
+                savedRating ? "Modifier mon avis" : "Donner mon avis",
+                async()=>{
+                requireConnection();
+                if(reviewBusy) return;
+
+                if(reviewBox.hidden){
+                    rating.value=String(savedRating || 5);
+                    comment.value=savedComment;
+                    status.textContent="";
+                }
+
+                reviewBox.hidden=!reviewBox.hidden;
+            });
+
+            const publish=button("Publier mon avis",async()=>{
+
+                if(reviewBusy) return;
+
+                requireConnection();
+
+                if(!item.isConnected || $("orders").hidden){
+                    return;
+                }
+
+                const submittedRating=Number(rating.value);
+                const submittedComment=comment.value.trim();
+
+                reviewBusy=true;
+                publish.disabled=true;
+                rating.disabled=true;
+                comment.disabled=true;
+
+                try{
+
+                    await api.request(
+                        "/api/v2/products/"+Number(row.product_id)+"/reviews",
+                        {
+                            method:"POST",
+                            body:{
+                                rating:submittedRating,
+                                comment:submittedComment
+                            }
+                        }
+                    );
+
+                    if(!item.isConnected) return;
+
+                    status.textContent="Votre avis a été enregistré.";
+                    savedRating=submittedRating;
+                    savedComment=submittedComment;
+
+                    rating.value=String(savedRating);
+                    comment.value=savedComment;
+
+                    toggle.textContent="Modifier mon avis";
+
+                }catch(error){
+
+                    if(item.isConnected){
+                        status.textContent=error.message;
+                    }
+
+                }finally{
+
+                    reviewBusy=false;
+                    publish.disabled=false;
+                    rating.disabled=false;
+                    comment.disabled=false;
+
+                }
+
+            });
+
+            const cancel=button("Fermer",async()=>{
+
+                if(reviewBusy) return;
+
+                rating.value=String(savedRating || 5);
+                comment.value=savedComment;
+                status.textContent="";
+                reviewBox.hidden=true;
+
+            });
+
+            reviewBox.append(
+                element("strong","Votre avis sur ce produit"),
+                rating,
+                comment,
+                publish,
+                cancel,
+                status
+            );
+
+            item.append(toggle,reviewBox);
+
+        }
+
+        /* FIN SUNUSHOP_ORDER_REVIEWS_G9 */
 
         $("order-items").append(item);
 

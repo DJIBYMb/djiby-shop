@@ -503,7 +503,14 @@ async function loadClientShipments() {
         const node=element("article",undefined,"item");
         node.append(element("h3","Retrait #"+p.id+" - "+p.shop_name),element("p",p.address_snapshot+" - "+p.opening_hours_snapshot),element("p",p.instructions_snapshot),element("p",pickup25Label(p.status)));
         if(p.status==="ready") node.append(button("Afficher / renouveler le code",async()=>{const r=await api.request("/api/v3/pickups/"+p.id+"/code",{method:"POST"});alert("Code de retrait : "+r.code); }));
-        if(p.status==="collected") node.append(button("Confirmer la reception",async()=>{if(confirm("Produit recu ?")){await api.request("/api/v3/pickups/"+p.id+"/confirm",{method:"POST"});await loadClientShipments();}}));
+        if(p.status==="collected") node.append(button("Confirmer la reception",async()=>{if(confirm("Produit recu ?")){await api.request("/api/v3/pickups/"+p.id+"/confirm",{method:"POST"});
+                    /* SUNUSHOP_PICKUP_REVIEW_REFRESH_G9 */
+                    if(api.connected() && !$("orders").hidden){
+                        await Promise.all([
+                            loadOrders(),
+                            loadClientShipments()
+                        ]);
+                    }}}));
         panel.append(node);
     }
     for (const row of rows) {
@@ -729,7 +736,13 @@ async function loadClientShipments() {
                     {method:"POST"}
                 );
 
-                await loadClientShipments();
+                /* SUNUSHOP_REVIEW_REFRESH_G9 */
+                if(api.connected() && !$("orders").hidden){
+                    await Promise.all([
+                        loadOrders(),
+                        loadClientShipments()
+                    ]);
+                }
             }));
         }
 

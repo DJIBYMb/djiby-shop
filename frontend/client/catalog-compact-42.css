@@ -415,3 +415,257 @@ body.sunu-client:has(#home:not([hidden])) main {
     }
 
 }
+
+
+/* SUNUSHOP_CLIENT_COMPACT_G9 */
+
+/* ACCUEIL : REDUCTION DES ESPACES */
+
+body.sunu-client:has(#home:not([hidden])) main {
+    padding-left:4px !important;
+    padding-right:4px !important;
+}
+
+body.sunu-client #home {
+    padding-left:0 !important;
+    padding-right:0 !important;
+    box-sizing:border-box !important;
+}
+
+body.sunu-client #home-products {
+    gap:4px !important;
+    padding:0 !important;
+    margin:4px 0 0 !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+}
+
+body.sunu-client #home-products .sunu-compact-card {
+    padding:3px !important;
+    gap:2px !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    border-radius:7px !important;
+    justify-content:flex-start !important;
+}
+
+body.sunu-client #home-products .sunu-compact-card > h3 {
+    margin:2px 2px 0 !important;
+    padding:0 !important;
+    min-height:0 !important;
+    font-size:13px !important;
+    line-height:1.2 !important;
+}
+
+body.sunu-client #home-products .sunu-compact-card > .sunu-catalog-price {
+    min-height:0 !important;
+    margin:0 2px 2px !important;
+    padding:0 !important;
+    gap:2px !important;
+    justify-content:flex-start !important;
+}
+
+body.sunu-client #home-products .sunu-compact-card .price,
+body.sunu-client #home-products .sunu-compact-card .sunu-catalog-final-price {
+    font-size:13px !important;
+    line-height:1.2 !important;
+    margin:0 !important;
+    padding:0 !important;
+}
+
+body.sunu-client #home-products .sunu-compact-card del {
+    font-size:11px !important;
+    line-height:1.2 !important;
+}
+
+/* DETAIL PRODUIT : PHOTO AGRANDIE */
+
+body.sunu-client #product-detail {
+    padding:4px !important;
+    box-sizing:border-box !important;
+}
+
+body.sunu-client #product-detail > button[data-page="catalog"] {
+    margin:0 0 5px !important;
+    padding:8px 12px !important;
+    font-size:13px !important;
+}
+
+body.sunu-client #product-detail .product-detail-grid {
+    gap:6px !important;
+}
+
+body.sunu-client #product-detail .product-detail-grid > .panel {
+    padding:4px !important;
+    margin:0 !important;
+    border-radius:8px !important;
+    min-width:0 !important;
+}
+
+body.sunu-client #product-detail #detail-image-container {
+    width:100% !important;
+    padding:0 !important;
+    margin:0 !important;
+    gap:3px !important;
+    box-sizing:border-box !important;
+    border-radius:6px !important;
+}
+
+body.sunu-client #product-detail #detail-image-container .detail-main-image {
+    display:block !important;
+    width:100% !important;
+    height:clamp(280px,48vw,620px) !important;
+    object-fit:contain !important;
+    margin:0 !important;
+    border-radius:6px !important;
+    cursor:zoom-in;
+}
+
+body.sunu-client #product-detail #detail-image-container button {
+    margin:0 !important;
+    padding:4px 10px !important;
+    min-height:32px !important;
+    font-size:11px !important;
+}
+
+body.sunu-client #product-detail #detail-gallery {
+    display:flex !important;
+    gap:4px !important;
+    padding:0 !important;
+    margin:4px 0 0 !important;
+}
+
+body.sunu-client #product-detail #detail-gallery button {
+    width:58px !important;
+    height:58px !important;
+    padding:2px !important;
+    margin:0 !important;
+    border-radius:5px !important;
+}
+
+body.sunu-client #product-detail #detail-gallery button img {
+    width:100% !important;
+    height:100% !important;
+    object-fit:contain !important;
+}
+
+/* DETAIL : SUPPRESSION DES REPETITIONS VISUELLES */
+
+body.sunu-client #product-detail .sunu-product-label,
+body.sunu-client #product-detail #detail-name,
+body.sunu-client #product-detail .sunu-description-title,
+body.sunu-client #product-detail #detail-description {
+    display:none !important;
+}
+
+body.sunu-client #product-detail #detail-price {
+    font-size:16px !important;
+    line-height:1.2 !important;
+    margin:3px 0 !important;
+    padding:0 !important;
+}
+
+body.sunu-client #product-detail #detail-shop,
+body.sunu-client #product-detail #detail-stock {
+    margin:3px 0 !important;
+    padding:0 !important;
+    font-size:12px !important;
+}
+
+body.sunu-client #product-detail .actions {
+    gap:5px !important;
+    margin:5px 0 !important;
+}
+
+body.sunu-client #product-detail .sunu-product-information {
+    gap:4px !important;
+    margin-top:5px !important;
+}
+
+body.sunu-client #product-detail .sunu-product-information > div {
+    padding:6px !important;
+    margin:0 !important;
+}
+
+/* AGRANDISSEMENT SANS DEFORMATION */
+
+body.sunu-client #product-image-dialog {
+    width:96vw !important;
+    max-width:1100px !important;
+    max-height:94vh !important;
+    padding:5px !important;
+    box-sizing:border-box !important;
+}
+
+body.sunu-client #product-image-dialog #zoomed-product-image {
+    display:block !important;
+    width:auto !important;
+    height:auto !important;
+    max-width:100% !important;
+    max-height:82vh !important;
+    object-fit:contain !important;
+    margin:4px auto 0 !important;
+}
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+    body.sunu-client #home-products {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    }
+
+    body.sunu-client #product-detail .product-detail-grid {
+        grid-template-columns:minmax(0,1fr) !important;
+    }
+
+    body.sunu-client #product-detail #detail-image-container .detail-main-image {
+        height:clamp(260px,92vw,550px) !important;
+    }
+
+}
+
+/* FIN SUNUSHOP_CLIENT_COMPACT_G9 */
+
+
+/* SUNUSHOP_ORDER_REVIEWS_G9 */
+
+body.sunu-client #product-detail .panel:has(#detail-reviews),
+body.sunu-client #product-detail #detail-review-form {
+    display:none !important;
+}
+
+body.sunu-client #orders .sunu-order-review-g9[hidden] {
+    display:none !important;
+}
+
+body.sunu-client #orders .sunu-order-review-g9 {
+    display:grid;
+    gap:6px;
+    padding:8px;
+    margin:6px 0;
+    border:1px solid #e2e8f0;
+    border-radius:8px;
+    background:#fff;
+    min-width:0;
+}
+
+body.sunu-client #orders .sunu-order-review-g9 select,
+body.sunu-client #orders .sunu-order-review-g9 textarea {
+    width:100%;
+    box-sizing:border-box;
+    font-size:16px;
+    margin:0;
+}
+
+body.sunu-client #orders .sunu-order-review-g9 button {
+    min-height:44px;
+    margin:0;
+}
+
+body.sunu-client #orders .sunu-order-review-g9 p {
+    margin:0;
+    font-size:12px;
+}
+
+/* FIN SUNUSHOP_ORDER_REVIEWS_G9 */

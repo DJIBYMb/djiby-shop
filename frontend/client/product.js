@@ -269,9 +269,7 @@
 
         const results=await Promise.allSettled([
 
-            loadGallery(product.id,version),
-
-            loadReviews(product.id,version)
+            loadGallery(product.id,version)
 
         ]);
 
@@ -282,13 +280,6 @@
             $("detail-image-container").replaceChildren(
                 element("p","Photos indisponibles.")
             );
-
-        }
-
-        if(results[1].status==="rejected"){
-
-            $("detail-rating").textContent=
-                "Avis temporairement indisponibles.";
 
         }
 
@@ -428,40 +419,15 @@
 
     });
 
-    form("detail-review-form",async body=>{
+    /* SUNUSHOP_REVIEW_ORDERS_ONLY_G9 */
+    $("detail-review-form").hidden=true;
 
-        requireConnection();
-
-        if(!currentProduct){
-
-            throw new Error("Produit introuvable.");
-
-        }
-
-        const productId=currentProduct.id;
-        const version=opening;
-
-        await api.request(
-            "/api/v2/products/"+productId+"/reviews",{
-
-                method:"POST",
-
-                body:{
-
-                    rating:Number(body.rating),
-
-                    comment:body.comment
-
-                }
-
-            }
-        );
-
-        message("Votre avis a été enregistré.");
-
-        await loadReviews(productId,version);
-
-    });
+    $("detail-review-form").addEventListener(
+        "submit",event=>{
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        },true
+    );
 
     $("close-image-dialog").addEventListener(
         "click",()=>{
